@@ -1,0 +1,28 @@
+name: gilad_book
+description: "The page-turning About Me book on the home page."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  page_turn_animation: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: false
+  fonts:
+    - family: Literata
+      fonts:
+        - asset: fonts/Literata-Regular.ttf
+        - asset: fonts/Literata-Italic.ttf
+          style: italic
+        - asset: fonts/Literata-SemiBold.ttf
+          weight: 600

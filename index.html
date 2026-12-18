@@ -1,481 +1,293 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
 <title> Home </title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel ="stylesheet" type="text/css" href="homePageStyle.css">
+<link rel="stylesheet" type="text/css" href="homePageStyle.css">
+<link rel="stylesheet" href="book.css">
+<script src="book-host.js" defer></script>
+<style>
+/* The shared nav and footer (as on the résumé). Everything else on this
+   page keeps today's styles. */
+:root{--paper:#fcf9f3;--ink:#2b2620;--muted:#6e6356;--rule:#e4d9c8;--navy:#22304a;--head:#22304a;--rust:#b85a1b;
+  --serif:"Literata",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --nav-h:60px;--w:1060px}
+.nav,.nav *,footer,footer *{box-sizing:border-box}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:6px;z-index:50;font-family:var(--sans)}.skip:focus{top:8px}
+.nav a:focus-visible,.nav button:focus-visible,footer a:focus-visible{outline:2px solid var(--rust);outline-offset:3px;border-radius:4px}
+.nav{position:sticky;top:0;z-index:30;height:var(--nav-h);background:color-mix(in srgb,var(--paper) 95%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--head);text-decoration:none}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-family:var(--sans)}
+.links a{color:var(--muted);font-size:.95rem;font-weight:500;padding:6px 0;position:relative;text-decoration:none}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{color:var(--ink)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rust);border-radius:1px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;margin-right:-10px;cursor:pointer;color:var(--ink)}
+.burger svg{width:24px;height:24px}
+@media(max-width:720px){.burger{display:block}.links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px 24px 12px}.links.open{display:flex}.links a{display:block;padding:12px 0;font-size:1.05rem}.links a[aria-current]::after{display:none}.links a[aria-current]{color:var(--rust)}}
+footer{clear:both;background:var(--navy);color:#cfd6e2;padding:28px 0 34px;text-align:center;font:.9rem/1.6 var(--sans)}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-bottom:8px}
+footer a{color:#eef1f6;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* today's stylesheet turns every <nav> into its fixed top bar: not this one */
+footer nav{position:static;height:auto;width:auto;overflow:visible;background:none;z-index:auto;transition:none}
+
+/* Today's banner, unchanged, now below the shared nav instead of under the
+   old see-through bar. Its title used to be placed relative to a box that
+   held the whole page; the banner now holds only itself, so the offset
+   below keeps the title exactly where it sits today. */
+#intro{margin-top:0}
+#centeredText{top:calc(33% + 62px)}
+@media screen and (max-width:650px){#centeredText{top:calc(30% + 48px)}}
+/* Phones: today's stylesheet hides the tagline below 650px. Keep it, a
+   little smaller, and let the title use the photo's width so the name stays
+   on one line. */
+@media screen and (max-width:650px){
+  #centeredText{width:92%}
+  #centeredText h1{margin:0 0 .3em}
+  #centeredText h3{display:block;margin:0;font-size:calc(9px + 1vw);line-height:1.35;text-wrap:balance}
+  /* Today's stylesheet stretches the wide photo to 200px tall here; crop it
+     instead, keeping the river and the peak. */
+  #firstPic{object-fit:cover;object-position:65% 50%}
+}
+
+/* No "About me" heading on screen: the book's cover says it. The heading
+   stays for screen readers and as the anchor for "Read as text". */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.about-book{padding-bottom:48px}
+</style>
+
+<script>
+  // The book: mark that scripts run (the book replaces its article), and
+  // record the viewport width without the scrollbar for the book's
+  // full-width drawing area.
+  document.documentElement.classList.add('js');
+  document.documentElement.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
+</script>
 
 
 
 
 
 </head>
-<body class="light-theme" onload="setTheme(); changeTopDisplay(); showMathInterests(); showWorldTravels(); showSlides(slideIndex);">
-<!-- NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
-<nav id="navBar">
-	<ul>
-		<li><a class="active" href="">Home</a></li><li>
-		<a href="project.html">Projects</a></li><li>
-		<a href="#" onclick="checkWidthLink();return false;">Resume</a></li><li>
-		<a href="https://github.com/gilad-moskowitz">github</a></li>
-		<li><div id="revealOnHover">
-			<label class="switch" onchange = "toggleTheme()">
-			<input type="checkbox" id="darkModeSwitch">
-			<span class="slider"></span>
-			</label>
-		</li>
-	</ul>
-</nav>
-
-<div class="collapsible-menu">
-	<input type="checkbox" id="menu">
-	<label for="menu"><img src="menuicon.png" id="menuBarIcon">Menu</label>
-	<div class="menu-content">
-		<ul>
-			<li><a class="active" href="">Home</a></li><li>
-			<a href="project.html">Projects</a></li><li>
-			<a href="#" onclick="checkWidthLink();return false;">Resume</a></li><li>
-			<a href="https://github.com/gilad-moskowitz">github</a></li>
-		</ul>
-	</div>
-</div>
-<!-- END NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
+<body class="light-theme">
+<a class="skip" href="#wrapper">Skip to main content</a>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="index.html">Gilad Moskowitz</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="links" id="links">
+    <li><a href="index.html" aria-current="page">Home</a></li><li><a href="project.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="resume.html">Résumé</a></li>
+  </ul>
+</div></header>
 
 
+<main>
 <div id="intro">
-<img src="backgroundPicWithText.jpg" id="firstPic">
-<div id="centeredText"><h1>GILAD MOSKOWITZ</h1><h3>MATHEMATICIAN, PROGRAMMER, AVID FAN OF TABLE-TOP GAMES</h3></div>
-<div>
+<img src="backgroundPicWithText.jpg" id="firstPic" alt="A braided river winding through a highland valley in Iceland">
+<div id="centeredText"><h1>GILAD MOSKOWITZ</h1><h3 role="none">MATHEMATICIAN, BUILDER, AVID FAN OF TABLE-TOP GAMES</h3></div>
+</div>
 
-<div id="wrapper">
+<div id="wrapper" tabindex="-1">
 	<div id="introduction">
 		<p id="introduce"></p>
 		<div id="fullPage">
-			<div class='halfPage'>
-				<h2>About Me</h2>
-				<div class = "myImg" onclick="moveToMath();"><img src="myImage.jpg" id="mainImage"></div>
-			</div>
-			<div class='halfPage'>
-				<p id="fullPagefill">
-				<br><br>
-					I completed my undergraduate education at <span style="color:#3284BF;" onclick="window.open('https://www.ucla.edu/', '_blank')" class="schoolName">UCLA</span> where I got my B.S. in Chemistry and B.S. in Mathematics. 
-					I then took a small break from education to work and travel the world. 
-					I returned to school to pursue an M.S. in Applied Mathematics with a Concentration in Communication Systems at <span style="color:#C41230;" onclick="window.open('https://math.sdsu.edu/', '_blank')" class="schoolName" title="That's me learning on the front page">SDSU</span>. 
-					My primary mathematic interests are number theory, abstract algebra, and combinatorics. 
-					I also enjoy applying machine learning and other algorithmic approaches to attempt to solve difficult math problems. 
-					For more information on my educational and mathematical background you can check out my <a href="moskowitzResume.pdf" target="_blank">resume</a>.
-					<br><br>
-					In my free time, I enjoy playing a variety of tabletop games, such as Settlers of Catan (with the Cities and Knights expansion, of course), chess, and D&D. 
-					I also love playing basketball and some video games.
-				</p>
-			</div>
-			<div class='wholePage' id="mathBackground">
-				<div class="clickMeToShow" onclick="toggleMathInterest();"><h3 id="titleOfMath">My Mathematical Interests<div class="arrow" id="mathArrow"></div></h3></div>
-				<div id="fullDescription">
-					&emsp;Most of my mathematical research involves the study of <span class="nsHover" id="numericalSemigroup">numerical semigroups</span> 
-					<div class="nsDef" id="numericalSemigroupDefn">
-						<LATEX>
-						\begin{defn}
-							A numerical semigroup is a subsemigroup of $(\!&#8469;_0, +\!).$
-						\end{defn}
-						<div id="additionalText">We often write a numerical <span id="semigroup" class="nsHover">semigroup</span> as $S = \langle\!n_1, n_2, ..., n_k \!\rangle$ for $n_j \in &#8469;$ and $n_j < n_{j+1}.$ 
-						The elements of $S$ are then the non-negative integers that can be written as linear combinations of the generators of $S$.</div>
-						</LATEX>
+			<div class="LaTeXMathML">
+			<div class="about-book">
+				<h2 id="about-title" class="sr">About Me</h2>
+
+				<!-- The book's content. Crawlers, screen readers and visitors without
+				     JavaScript read this as an article; with JavaScript the book draws it. -->
+				<div class="book-source" id="about-book">
+				    <section data-kind="cover" data-src="pictures/avatar.jpg">
+				      <h3>Gilad Moskowitz</h3>
+				      <p>About Me</p>
+				      <img src="pictures/avatar.jpg" alt="A cartoon of Gilad holding a basketball, thinking about maths">
+				    </section>
+
+				    <section data-kind="contents" id="contents">
+				      <h3>Contents</h3>
+				      <ol>
+				        <li><a href="#ch-intro">Introduction</a></li>
+				        <li><a href="#ch-studies">Studies</a></li>
+				        <li><a href="#ch-research">Research</a></li>
+				        <li><a href="#ch-industry">Industry</a></li>
+				        <li><a href="#ch-building">Building</a></li>
+				        <li><a href="#ch-off">Off the clock</a></li>
+				        <li><a href="#ch-work">Work with me</a></li>
+				      </ol>
+				    </section>
+
+				    <section data-kind="text" id="ch-intro" data-chapter="Chapter 1" data-tab="Introduction">
+				      <h3>Introduction</h3>
+				      <p>Two things have always provided me with great joy: finding simple solutions to difficult problems and engaging with other people about topics I find fascinating. Together, they have taken me from chemistry and mathematics at UCLA to a high school classroom, from research on numerical semigroups to machine learning at Quantum Metric, and on to building my own software.</p>
+				      <p>Today I design and build AI systems, backend platforms and reusable tools. My hobbies follow the same pattern. Writing a novel in limericks and designing a roguelike game are puzzles of their own, while game nights with friends and traveling with my camera are how I recharge.</p>
+				    </section>
+
+				    <section data-kind="photo" data-slot="PHOTO · 4:5" data-aspect="0.8" data-src="pictures/book-stonehenge.jpg">
+				      <figure><img src="pictures/book-stonehenge.jpg" alt="Standing stones on green grass, a lintel resting across two of them, under a blue sky with clouds" loading="lazy">
+				        <figcaption>Stonehenge, England</figcaption></figure>
+				    </section>
+
+				    <section data-kind="text" id="ch-studies" data-chapter="Chapter 2" data-tab="Studies">
+				      <h3>Studies</h3>
+				      <p>I completed my undergraduate studies at UCLA, where I double-majored in Mathematics and Physical Chemistry. During my undergrad, I found work as a research assistant at a biotech startup called Crinetics, and then I transitioned into a role as a market analyst and expansion consultant at HSL Ventures.</p>
+				      <p>After graduating, I took some time to figure out my career path and traveled the world a bit. I decided to try teaching because I really enjoy communicating about ideas with people. I worked as a long-term substitute teacher for high school math, which led me to pursue a graduate degree in mathematics.</p>
+				      <p>I started a master's program at San Diego State University (SDSU), where I also worked as a TA for Calculus II, which gave me another opportunity to teach. During that time I began to do some math research and learn programming. I graduated with an M.S. in Applied Mathematics and continued my research after graduation.</p>
+				    </section>
+
+				    <section data-kind="text" id="ch-research" data-chapter="Chapter 3" data-tab="Research">
+				      <h3>Research</h3>
+				      <p>As part of my master's degree, I needed to submit a thesis. The research project that I chose for my thesis was related to finding gaps in the length set of a numerical semigroup. As I worked on the project, I made some substantial breakthroughs, which led to a larger research paper that contained the structure theorem for sets of length for numerical semigroups. I published this paper with my thesis advisor, Chris O'Neill, in the Journal of Commutative Algebra.</p>
+				      <p>While working on this paper, I realized that I genuinely enjoyed the process. I connected with another SDSU professor, Vadim Ponomarenko, and began research on the game of Sylver Coinage, which has some open problems and relates to the world of numerical semigroups. Invented by John Conway, Sylver Coinage is a game in which two players take turns naming coin values that can't be paid exactly using coins of the values already named. This research led to the publication of two additional papers on numerical semigroups and Sylver Coinage, one in Advances in Computer Games and one in Communications in Algebra.</p>
+				    </section>
+
+				    <section data-kind="papers">
+				      <h3>Publications</h3>
+				      <ul>
+				        <li><span class="venue">Journal of Commutative Algebra · 2025</span>
+				          <cite>The structure theorem for sets of length for numerical semigroups</cite>
+				          <span class="with">with Christopher O'Neill</span>
+				          <p>Establishes a structure theorem for sets of factorization lengths in numerical semigroups, using Apéry sets and explicit bounds.</p>
+				          <a target="_blank" rel="noopener" href="https://doi.org/10.1216/jca.2025.17.31">DOI</a> <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.05786">arXiv</a></li>
+				        <li><span class="venue">Communications in Algebra · 2025</span>
+				          <cite>Construction of an endgame rulebook for Sylver Coinage using trees of numerical semigroups</cite>
+				          <span class="with">with Maria Bras-Amorós and Vadim Ponomarenko</span>
+				          <p>Applies numerical semigroup invariants and tree pruning to compute winning positions in the game of Sylver Coinage.</p>
+				          <a target="_blank" rel="noopener" href="https://doi.org/10.1080/00927872.2025.2456089">DOI</a></li>
+				        <li><span class="venue">Advances in Computer Games · 2022</span>
+				          <cite>A heuristic approach to the game of Sylver Coinage</cite>
+				          <span class="with">with Vadim Ponomarenko</span>
+				          <p>Investigates heuristic strategies and algorithms for game-playing bots in Sylver Coinage, a game invented by John Conway.</p>
+				          <a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-031-11488-5_6">DOI</a></li>
+				      </ul>
+				    </section>
+
+				    <section data-kind="text" id="ch-industry" data-chapter="Chapter 4" data-tab="Industry">
+				      <h3>Industry</h3>
+				      <p>In 2021 I joined Quantum Metric as a QA intern and was hired full-time as an associate software automation engineer just four weeks into a 12-week internship program. That began a meteoric rise: 10 months later I moved to the data science team as an associate data scientist, and within six months I was promoted to data scientist. A year after that, as I continued to exceed expectations, I was promoted again, to senior machine learning engineer.</p>
+				      <p>During my tenure at Quantum Metric, I designed AI-powered analytics features, reusable retrieval (RAG) infrastructure, model evaluation workflows, and production-ready services. I also became a technical leader and established coding guidelines and protocols.</p>
+				      <p>As my depth of knowledge grew, I wanted to expand my breadth as well, so I began consulting outside my full-time job, first for Mightybyte and then for GenAI.Labs. At both companies, I helped design AI systems, performed architecture reviews, supported hiring, and provided technical mentorship.</p>
+				    </section>
+
+				    <section data-kind="timeline">
+				      <h3>The path so far</h3>
+				      <dl>
+				        <dt>2013</dt><dd>Research assistant, Crinetics Pharmaceuticals</dd>
+				        <dt>2016</dt><dd>Market analyst, HSL Ventures</dd>
+				        <dt>2017</dt><dd>B.S. Physical Chemistry and B.S. Mathematics, UCLA</dd>
+				        <dt>2019</dt><dd>Taught high school math; started graduate school at SDSU</dd>
+				        <dt>2021</dt><dd>M.S. Applied Mathematics, SDSU</dd>
+				        <dt>2021</dt><dd>Joined Quantum Metric as a QA intern</dd>
+				        <dt>2021</dt><dd>Associate software automation engineer</dd>
+				        <dt>2022</dt><dd>Associate data scientist</dd>
+				        <dt>2022</dt><dd>Data scientist</dd>
+				        <dt>2023</dt><dd>Senior machine learning engineer</dd>
+				        <dt>2023</dt><dd>AI engineer (consultant), Mightybyte</dd>
+				        <dt>2023</dt><dd>Co-founded Echo Journal</dd>
+				        <dt>2025</dt><dd>Principal ML engineer (consultant), GenAI.Labs</dd>
+				        <dt>2026</dt><dd>Started Resengi</dd>
+				      </dl>
+				    </section>
+
+				    <section data-kind="text" id="ch-building" data-chapter="Chapter 5" data-tab="Building">
+				      <h3>Building</h3>
+				      <p>I love building things and exploring new ideas. In 2023, I co-founded Echo Journal, a voice journaling app on iOS and Android, and built its AI backend. I also sought out consulting work on interesting projects, which led me to GenAI.Labs. There, I designed the technical challenge we used to tell apart candidates who leaned on AI from those who truly understood what they were being asked.</p>
+				      <p>In 2026, I started Resengi, an independent venture for thoughtfully engineered software. Through it, I have published six open-source Dart and Flutter packages. A big motivation for open-sourcing them is that they began as reusable, shareable components of On the Docket, the task app I have been building. One of the aforementioned packages, page_turn_animation, is what turns the pages of this book.</p>
+				      <a href="project.html">Projects</a>
+				      <a target="_blank" rel="noopener" href="https://www.resengi.io/">Resengi</a>
+				    </section>
+
+				    <section data-kind="photo" data-slot="PHOTO · 4:5" data-aspect="0.8" data-src="pictures/book-on-the-docket.jpg">
+				      <figure><img src="pictures/book-on-the-docket.jpg" alt="On the Docket's month view: a December calendar with each day's tasks" loading="lazy">
+				        <figcaption>On the Docket</figcaption></figure>
+				    </section>
+
+				    <section data-kind="photo" data-slot="PHOTO · 4:5" data-aspect="0.8" data-src="pictures/book-bee.jpg">
+				      <figure><img src="pictures/book-bee.jpg" alt="A bee on small pale purple flowers" loading="lazy">
+				        <figcaption>Bee in flowers</figcaption></figure>
+				    </section>
+
+				    <section data-kind="text" id="ch-off" data-chapter="Chapter 6" data-tab="Off the clock">
+				      <h3>Off the clock</h3>
+				      <p>When I am not working on a technical project, I like to spend my time on creative pursuits. I have written an illustrated middle-grade novel told in limericks. I have worked with an illustrator to create all the drawings, and the book is now in final editing.</p>
+				      <p>I am also designing a roguelike game, inspired by my love of table-top games. I try to have a regular game night with my friends, board games or otherwise. Seeing what keeps everyone at the table hooked shapes how I design my own game.</p>
+				      <p>I love to travel. I am especially drawn to places with beautiful nature where I can get out my camera and photograph the landscapes and wildlife.</p>
+				    </section>
+
+				    <section data-kind="text" data-chapter="Epilogue">
+				      <h3>Proofs from The Book</h3>
+				      <p>The mathematician Paul Erdős liked to say that the most elegant proofs come from
+				        "The Book", where all the perfect proofs are written down.</p>
+				      <p>I try to work that way everywhere: in proofs, in code and in architecture. Clean, correct
+				        and readable by whoever comes next.</p>
+				    </section>
+
+				    <section data-kind="photo" data-slot="PHOTO · 4:5" data-aspect="0.8" data-src="pictures/book-alaska.jpg">
+				      <figure><img src="pictures/book-alaska.jpg" alt="Spruce forest and yellow autumn hillsides below a snow-capped ridge" loading="lazy">
+				        <figcaption>Alaska in autumn</figcaption></figure>
+				    </section>
+
+				    <section data-kind="back" id="ch-work" data-tab="Work with me">
+				      <h3>Work with me</h3>
+				      <p>I am open to full-time and contract work, especially in software architecture and systems
+				        design. Remote preferred; hybrid considered.</p>
+				      <p>Have a problem worth solving? I would like to hear about it.</p>
+				      <a href="resume.html">Résumé</a>
+				      <a target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com">Email</a>
+				      <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a>
+				      <a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a>
+				    </section>
+				  </div>
+
+				<div class="book" data-state="waiting" hidden>
+					<div class="book-stage">
+						<div class="book-frame">
+							<div class="book-body">
+								<!-- Shown until the book has loaded, in the same spot as its cover. -->
+								<div class="book-cover-html" aria-hidden="true">
+									<div class="cv"><div class="cv-frame">
+										<p class="cv-title">Gilad Moskowitz</p>
+										<p class="cv-sub">About Me</p>
+										<div class="cv-plate"><img src="pictures/avatar.jpg" alt=""></div>
+									</div></div>
+								</div>
+								<div class="book-tabs" role="group" aria-label="Chapters"></div>
+							</div>
+						</div>
+						<!-- Flutter draws here: an area wider and taller than the book, so a
+						     lifted page and its shadow are never cut off at the book's edges. -->
+						<div class="book-host" data-book-host data-book-base="book/" aria-hidden="true"></div>
 					</div>
-					<div class="nsDef" id="semigroupDefn">
-						<LATEX>
-						\begin{defn}
-							A semigroup is a set, $S,$ with an associative binary operator, $+.$
-						\end{defn}
-						</LATEX>
+					<div class="book-controls">
+						<button type="button" class="book-prev" aria-label="Previous page" aria-disabled="true">&#8249;</button>
+						<span class="book-pos" role="status">Cover</span>
+						<button type="button" class="book-next" aria-label="Next page" aria-disabled="true">&#8250;</button>
 					</div>
-					and their properties. 
-					Particularly, the properties that I study are the <span class="nsHover" id="factorization">factorizations</span>, 
-					<div class="nsDef" id="factorizationDefn">
-						<LATEX>
-						\begin{defn}
-							Let $S = \langle n_1, n_2, \dots, n_k \rangle$ be a numerical semigroup. We say that $\mathbf{p} = (p_1, p_2, ..., p_k)$ is a \emph{factorization} of $n \in S$ if 
-							\[n = p_1n_1 + p_2n_2 + ... + p_kn_k.\]
-							We say that this factorization has \emph{length} $|$ $\mathbf{p}| = p_1 + p_2 + ... + p_k$. 
-						\end{defn}
-						\begin{defn}
-							The \emph{factorization set} of an integer $n \in S$ is 
-							\[\mathsf{Z}_S(n) = \{(p_1, p_2, ..., p_k) : n = p_1n_1 + p_2n_2 + ... + p_kn_k\}.\]
-							When it is clear which semigroup we are referring to, we simply write $\mathsf{Z}_S(n)$.
-						\end{defn}
-						</LATEX>
-					</div>
-					<span class="nsHover" id="lengthSet">length sets</span>, 
-					<div class="nsDef" id="lengthSetDefn">
-						<LATEX>
-						\begin{defn}
-							The \emph{length set} of an integer $n \in S$ is 
-							\[\mathsf{L}_S(n) = \{|\mathbf{p}| : \mathbf{p} = (p_1, p_2, ..., p_k) \in \mathsf{Z}_S(n) \}.\]
-							When there is no ambiguity, we simply write $\mathsf{L}(n)$.
-						\end{defn}
-						</LATEX>
-					</div>
-					and <span class="nsHover" id="gaps">gaps</span>.
-					<div class="nsDef" id="gapsDefn">
-						<LATEX>
-						\begin{defn}
-							Let $S$ be a numerical semigroup, then we define the gaps of $S$ as the set
-							\[\{i : i \in &#8469;_0 \mbox{ and } i \notin S\}.\]
-						\end{defn}
-						</LATEX>
-					</div>
-					I have worked several projects that were centered around the factorization set and length set of a numerical semigroup. 
-					<br>
-					&emsp;Currently, I have shifted my focus to examine the gaps of a numerical semigroup. 
-					This project is centered on the game <i><a href="SylverCoinage/SylverCoinageHome.html">Sylver Coinage</a></i>, and attempts to tackle the problem with the lens of a numerical semigroup. 
-					I am actively building towards a competition where the competitors submit bots to play the game Sylver Coinage, and the winner is the bot with the best overall score.
-					This project has required me to develop serveral pieces of code for working with numerical semigroups in Javascript and Python<sup><a href="https://github.com/gilad-moskowitz/numericalSemigroupPackage">1</a></sup>.
-					<br>
-					&emsp;Beyond numerical semigroups, I have also explored other areas of mathematics, including toying around with factorization algorithms, using machine learning to try and predict properties of the integers, and a few cryptography related projects.
-					Additionally, I truly enjoy teaching mathematics and am in the process of writting up notes to introduce students to proof based mathematics. 
-					I hope one day to put together an introductory Algebra textbook for elementry school students, but I know that this will be a long and timely endeavor. 
 				</div>
 			</div>
-			<div class="wholePage" id="worldTravels">
-				<div class="clickMeToShow" onclick="toggleWorldTravels();"><h3 id="titleOfMath">World Travels<div class="arrow" id="travelsArrow"></div></h3></div>
-				<div id="travelsDescription">
-					&emsp;I love to travel and hope to one day explore the entire world. 
-					I believe that learning about the culture and values of different countries is extremely important and enjoyable. 
-					I have been very fortunate in my life to be able to travel to at least some parts of the world, but I have a lot more to explore. 
-					My next big travel destination will be Japan, where I hope to find a nice small apartment to rent for a little while (a month or two) and really experience the life there.
-					<br>
-					<br>
-					<div class="slideshow-container">
-						<div class="mySlides" id="1">
-							<img src="pictures/stonehenge.jpg" style="width:100%">
-							<div class="picDesc"><div class="textDesc">Taken at Stonehenge during one of my trips to the UK.</div>
-							</div>
-						</div>
-						<div class="mySlides" id="2">
-							<img src="pictures/osteria.jpg" style="width:100%">
-							<div class="picDesc"><div class="textDesc">Taken at Osteria Francescana in Modena, Italy.</div>
-							</div>
-						</div>
-						<div class="mySlides" id="3">
-							<img src="pictures/theMonster.jpg" style="width:100%">
-							<div class="picDesc"><div class="textDesc">Taken in Jerusalem, Israel. This slide is known as "The Monster", a classic landmark in Israel.</div>
-							</div>
-						</div>
-						<div class="mySlides" id="4">
-							<img src="pictures/venus.jpg" style="width:100%">
-							<div class="picDesc"><div class="textDesc">Taken at the Lourve in Paris, France.</div>
-							</div>
-						</div>
-						<div class="mySlides" id="5">
-							<img src="pictures/zion.jpg" style="width:100%">
-							<div class="picDesc"><div class="textDesc">Taken while trekking through Zion National Park in Utah, USA.</div>
-							</div>
-						</div>
-						<div id="prev" onclick="plusSlides(-1)">&#10094;</div>
-						<div id="next" onclick="plusSlides(1)">&#10095;</div>
-						<div style="text-align:center" id="slideDisplay">
-							<span class="dot" onclick="currentSlide(1)"></span> 
-							<span class="dot" onclick="currentSlide(2)"></span> 
-							<span class="dot" onclick="currentSlide(3)"></span> 
-							<span class="dot" onclick="currentSlide(4)"></span> 
-							<span class="dot" onclick="currentSlide(5)"></span> 
-						</div>
-					</div>
-				</div>
 			</div>
-		</div>
+			</div>
 	</div>
 </div>
+</main>
 
-<div id="hello1"></div>
-
-<!--NEW LATEX IMPORTS-->
-<script type="text/javascript" src="latexConverter.js"></script>
-<link rel="stylesheet" type="text/css" href="latexStyle.css" />
-
-<!--SETTING UP PAGE THEME-->
-<script src="homepageJavascript.js"></script> 
-
+<footer><div class="wrap">
+  <nav aria-label="Elsewhere"><a target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a></nav>
+  <div>© 2026 Gilad Moskowitz</div>
+</div></footer>
 
 <script>
-var hideCount = 0;
-var menuCount = 0;
-var scrolled = window.pageYOffset || (document.documentElement || document.body.parentNode || document.body).scrollTop;
-var theWindowWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-var clickedMath = false;
-var clickedTravels = false;
-
-/** Displaying on Click **/
-function showMathInterests() {
-	if(!clickedMath){
-		document.getElementById("fullDescription").style.opacity = '0';
-		document.getElementById("fullDescription").style.height = '0';
-		document.getElementById("fullDescription").style.overflow = 'hidden';
-		document.getElementById("mathArrow").style.transform = "rotate(0deg)";
-	}
-	else{
-		document.getElementById("fullDescription").style.opacity = '1';
-		document.getElementById("fullDescription").style.height = 'auto';
-		document.getElementById("fullDescription").style.overflow = 'initial';
-		document.getElementById("mathArrow").style.transform = "rotate(-90deg)";
-	}
-}
-
-function toggleMathInterest(){
-	if(!clickedMath){
-		clickedMath = true;
-		showMathInterests();
-	}
-	else{
-		clickedMath = false;
-		showMathInterests();
-	}
-}
-
-function moveToMath(){
-	if(clickedMath){
-		location.href = "#mathBackground";
-	}
-	else{
-		toggleMathInterest();
-		location.href = "#mathBackground";
-	}
-}
-
-
-function showWorldTravels() {
-	if(!clickedTravels){
-		document.getElementById("travelsDescription").style.opacity = '0';
-		document.getElementById("travelsDescription").style.height = '0';
-		document.getElementById("travelsDescription").style.overflow = 'hidden';
-		document.getElementById("travelsArrow").style.transform = "rotate(0deg)";
-	}
-	else{
-		document.getElementById("travelsDescription").style.opacity = '1';
-		document.getElementById("travelsDescription").style.height = 'auto';
-		document.getElementById("travelsDescription").style.overflow = 'initial';
-		document.getElementById("travelsArrow").style.transform = "rotate(-90deg)";
-	}
-}
-
-function toggleWorldTravels(){
-	if(!clickedTravels){
-		clickedTravels = true;
-		showWorldTravels();
-	}
-	else{
-		clickedTravels = false;
-		showWorldTravels();
-	}
-}
-
-/** DISPLAY NUMERICAL SEMIGROUP DEFINITION **/
-function hideDefinition(stringo) {
-	if(hideCount > 0){
-		hideCount = 0;
-		document.getElementById(stringo + "Defn").style.display = "none";
-		document.getElementById(stringo).addEventListener("click", displaying = function () {displayDefinition(stringo)}, false);
-		window.removeEventListener("click", hiding, false);
-	}
-	else
-		hideCount++;
-}
-
-
-function displayDefinition(stringy) {
-	document.getElementById(stringy + "Defn").style.display = "block";
-	document.getElementById(stringy).removeEventListener("click", displaying, false);
-	window.addEventListener("click", hiding = function () {hideDefinition(stringy)}, false);
-}
-document.getElementById("numericalSemigroup").addEventListener("click", displaying = function () {displayDefinition("numericalSemigroup")}, false);
-
-/** DISPLAY SEMIGROUP DEFINITION **/
-function hideDefinition2(stringo) {
-	if(hideCount > 0){
-		hideCount = 0;
-		document.getElementById(stringo + "Defn").style.display = "none";
-		document.getElementById(stringo).addEventListener("click", displaying2 = function () {displayDefinition2(stringo)}, false);
-		window.removeEventListener("click", hiding2, false);
-	}
-	else
-		hideCount++;
-}
-
-
-function displayDefinition2(stringy) {
-	document.getElementById(stringy + "Defn").style.display = "block";
-	document.getElementById(stringy).removeEventListener("click", displaying2, false);
-	window.addEventListener("click", hiding2 = function () {hideDefinition2(stringy)}, false);
-}
-document.getElementById("semigroup").addEventListener("click", displaying2 = function () {displayDefinition2("semigroup")}, false);
-
-/** DISPLAY FACTORIZATION DEFINITION **/
-function hideDefinition3(stringo) {
-	if(hideCount > 0){
-		hideCount = 0;
-		document.getElementById(stringo + "Defn").style.display = "none";
-		document.getElementById(stringo).addEventListener("click", displaying3 = function () {displayDefinition3(stringo)}, false);
-		window.removeEventListener("click", hiding3, false);
-	}
-	else
-		hideCount++;
-}
-
-
-function displayDefinition3(stringy) {
-	document.getElementById(stringy + "Defn").style.display = "block";
-	document.getElementById(stringy).removeEventListener("click", displaying3, false);
-	window.addEventListener("click", hiding3 = function () {hideDefinition3(stringy)}, false);
-}
-document.getElementById("factorization").addEventListener("click", displaying3 = function () {displayDefinition3("factorization")}, false);
-
-/** DISPLAY LENGTH SET DEFINITION **/
-function hideDefinition4(stringo) {
-	if(hideCount > 0){
-		hideCount = 0;
-		document.getElementById(stringo + "Defn").style.display = "none";
-		document.getElementById(stringo).addEventListener("click", displaying4 = function () {displayDefinition4(stringo)}, false);
-		window.removeEventListener("click", hiding4, false);
-	}
-	else
-		hideCount++;
-}
-
-
-function displayDefinition4(stringy) {
-	document.getElementById(stringy + "Defn").style.display = "block";
-	document.getElementById(stringy).removeEventListener("click", displaying4, false);
-	window.addEventListener("click", hiding4 = function () {hideDefinition4(stringy)}, false);
-}
-document.getElementById("lengthSet").addEventListener("click", displaying4 = function () {displayDefinition4("lengthSet")}, false);
-
-/** DISPLAY GAPS DEFINITION **/
-function hideDefinition5(stringo) {
-	if(hideCount > 0){
-		hideCount = 0;
-		document.getElementById(stringo + "Defn").style.display = "none";
-		document.getElementById(stringo).addEventListener("click", displaying5 = function () {displayDefinition5(stringo)}, false);
-		window.removeEventListener("click", hiding5, false);
-	}
-	else
-		hideCount++;
-}
-
-
-function displayDefinition5(stringy) {
-	document.getElementById(stringy + "Defn").style.display = "block";
-	document.getElementById(stringy).removeEventListener("click", displaying5, false);
-	window.addEventListener("click", hiding5 = function () {hideDefinition5(stringy)}, false);
-}
-document.getElementById("gaps").addEventListener("click", displaying5 = function () {displayDefinition5("gaps")}, false);
-
-
-function removeCheck() {
-	if(menuCount > 1){
-		document.getElementById("menu").checked = false;
-		menuCount = 0;
-	}
-	else
-		menuCount ++;
-}
-document.body.addEventListener("click", removeCheck);
-
-function changeTopDisplay() {
-	scrolled = window.pageYOffset || (document.documentElement || document.body.parentNode || document.body).scrollTop;
-	theWindowWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-	if((scrolled == 0 && theWindowWidth > 650)){
-		document.getElementById('navBar').style.background = 'var(--top-of-page)';
-	}
-	else {
-		document.getElementById('navBar').style.background = 'var(--nav-bkg-color)';
-	}
-}
-
-window.addEventListener('scroll', changeTopDisplay);
-window.onresize = changeTopDisplay;
-
-function checkWidthLink(){
-	let checkedWindowWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-	if(checkedWindowWidth > 650){
-		location.href = 'resume.html';
-	}
-	else {
-		// location.href = 'moskowitzResume.pdf';
-		location.href = 'resume.html';
-	}
-}
-
-
+// menu on phones
+const burger = document.querySelector(".burger"), links = document.getElementById("links");
+burger.addEventListener("click", () => { const o = links.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
 </script>
-
-
-<script>
-/** SLIDESHOW FUNCTIONALITY **/
-var slideIndex = 1;
-var descript = document.getElementsByClassName("picDesc");
-var slides = document.getElementsByClassName("mySlides");
-var dots = document.getElementsByClassName("dot");
-var previousB = document.getElementById("prev");
-var nextB = document.getElementById("next");
-var isHovered = false;
-showSlides(slideIndex);
-
-
-
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-function showSlides(n) {
-	var i;
-	if (n > slides.length) {slideIndex = 1}    
-	if (n < 1) {slideIndex = slides.length}
-	for (i = 0; i < slides.length; i++) {
-		slides[i].style.display = "none";  
-		slides[i].style.height = "0";
-	}
-	for (i = 0; i < dots.length; i++) {
-		dots[i].className = dots[i].className.replace(" activeDot", "");
-	}
-	slides[slideIndex-1].style.display = "initial";  
-	slides[slideIndex-1].style.height = "auto";
-	slides[slideIndex-1].style.width = "100%";
-	slides[slideIndex-1].onmouseover = showDesc;
-	slides[slideIndex-1].onmouseout = removeDesc;
-	dots[slideIndex-1].className += " activeDot";
-	if(isHovered) {descript[slideIndex-1].style.maxHeight = '100px';}
-}
-
-var showDesc = function showDescription() {
-	descript[slideIndex-1].style.maxHeight = '100px';
-	isHovered = true;
-}
-
-
-var removeDesc = function removeDescription() {
-	descript[slideIndex-1].style.maxHeight = '0';
-	isHovered = false;
-}
-
-for(i = 0; i < dots.length; i++){
-	dots[i].onmouseover = showDesc;
-	dots[i].onmouseout = removeDesc;
-}
-previousB.onmouseover = showDesc;
-previousB.onmouseout = removeDesc;
-nextB.onmouseover = showDesc;
-nextB.onmouseout = removeDesc;
-
-</script>
-
-
 
 </body>
 

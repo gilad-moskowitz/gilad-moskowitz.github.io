@@ -1,0 +1,43 @@
+/* Shared by the research, projects and Sylver Coinage pages: fonts, the nav, the footer, and a few helpers.
+   Literata ships once, with the book (book/assets/fonts); Courier Prime is in fonts/, with its licence. */
+@font-face { font-family: Literata; src: url(../book/assets/fonts/Literata-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(../fonts/CourierPrime-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url(../fonts/CourierPrime-BoldItalic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #fcf9f3; --ink: #2b2620; --muted: #6e6356; --rule: #e4d9c8; --navy: #22304a; --rust: #b85a1b;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --type: "Courier Prime", "Courier New", Courier, monospace;
+  --nav-h: 60px; --w: 1060px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: var(--sans); }
+body > footer { margin-top: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+
+.wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: 8px; top: -60px; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 50; font-family: var(--sans); }
+.skip:focus { top: 8px; }
+.nav a:focus-visible, .nav button:focus-visible, body > footer a:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; border-radius: 4px; }
+.nav { position: sticky; top: 0; z-index: 30; height: var(--nav-h); background: color-mix(in srgb, var(--paper) 95%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mark { font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--navy); text-decoration: none; }
+.links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-family: var(--sans); }
+.links a { color: var(--muted); font-size: .95rem; font-weight: 500; padding: 6px 0; position: relative; text-decoration: none; }
+.links a:hover, .links a[aria-current] { color: var(--ink); }
+.links a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rust); border-radius: 1px; }
+.burger { display: none; background: none; border: 0; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; color: var(--ink); }
+.burger svg { width: 24px; height: 24px; }
+@media (max-width: 720px) {
+  .burger { display: block; }
+  .links { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 6px 24px 12px; }
+  .links.open { display: flex; }
+  .links a { display: block; padding: 12px 0; font-size: 1.05rem; }
+  .links a[aria-current]::after { display: none; }
+  .links a[aria-current] { color: var(--rust); }
+}
+body > footer { background: var(--navy); color: #cfd6e2; padding: 28px 0 34px; text-align: center; font: .9rem/1.6 var(--sans); }
+body > footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 8px; }
+body > footer a { color: #eef1f6; text-decoration-thickness: 1px; text-underline-offset: .18em; }
