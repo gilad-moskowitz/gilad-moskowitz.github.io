@@ -1,16 +1,17 @@
 name: Deploy
 
 # Builds the site, the About Me book included, and deploys it to GitHub
-# Pages from main. Pull requests run the build without deploying.
+# Pages. Runs only when main changes, for example when a pull request is
+# merged. If the build fails, nothing is deployed and the live site stays as
+# it was.
 on:
   push:
     branches: [main]
-  pull_request:
-  workflow_dispatch:
 
+# One deploy at a time. A deploy that has started is never cancelled.
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -50,7 +51,6 @@ jobs:
 
   deploy:
     name: Deploy
-    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
