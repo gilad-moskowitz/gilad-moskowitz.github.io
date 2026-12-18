@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Gilad Moskowitz</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shared/site.css">
+<link rel="stylesheet" href="researchStyle.css">
+<link rel="stylesheet" href="shared/cards.css">
+<script src="research.js" defer></script>
+<script src="shared/reading.js" defer></script>
+</head>
+<body class="draft-a2">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="index.html">Gilad Moskowitz</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="links" id="links">
+    <li><a href="index.html">Home</a></li><li><a href="project.html">Projects</a></li><li><a href="research.html" aria-current="page">Research</a></li><li><a href="resume.html">Résumé</a></li>
+  </ul>
+</div></header>
+
+<main id="main" tabindex="-1">
+<article class="research">
+  <h1>Research</h1>
+  <div class="intro">
+    <p>Most of my mathematical research is in the study of <button type="button" class="term" popovertarget="pop-ns">numerical semigroups</button> and their properties, in particular their <button type="button" class="term" popovertarget="pop-fac">factorizations</button>, <button type="button" class="term" popovertarget="pop-len">length sets</button> and <button type="button" class="term" popovertarget="pop-gap">gaps</button>. Several of my projects have centered on the factorization sets and length sets of a numerical semigroup. The largest began as my master’s thesis at San Diego State University and grew into a structure theorem for sets of length, published with Chris O’Neill.</p>
+<div class="pop" id="pop-ns" popover aria-labelledby="pop-ns-t">
+  <button type="button" class="x" popovertarget="pop-ns" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-ns-t">Numerical semigroups</p>
+  <p>A <i>semigroup</i> is a set, <math><mi>S</mi></math>, with an associative binary operator, <math><mo>+</mo></math>.</p><p>A <i>numerical semigroup</i> is an additively closed subset <math><mi>S</mi></math> of <math><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub></math>. If <math><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub></mrow></math> is a generating set of <math><mi>S</mi></math>, we write <span class="f-wid"><math display="block"><mrow><mi>S</mi><mo>=</mo><mrow><mo>⟨</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub><mo>⟩</mo></mrow><mo>=</mo><mo>{</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><msub><mi>q</mi><mn>2</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>|</mo><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>∈</mo><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>}</mo></mrow></math></span><span class="f-nar"><math display="block"><mtable columnalign="right left"><mtr><mtd><mi>S</mi></mtd><mtd><mrow><mo>=</mo><mrow><mo>⟨</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub><mo>⟩</mo></mrow></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mo>=</mo><mo>{</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><msub><mi>q</mi><mn>2</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>|</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mspace width="1.1em"></mspace><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>∈</mo><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>}</mo></mrow></mtd></mtr></mtable></math></span></p><p class="ex">For example, <math><mrow><mo>⟨</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo>⟩</mo></mrow></math> contains 0, 5, 9, 10, 12, 14, 15 and every integer from 17 on.</p>
+</div>
+<div class="pop" id="pop-fac" popover aria-labelledby="pop-fac-t">
+  <button type="button" class="x" popovertarget="pop-fac" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-fac-t">Factorizations</p>
+  <p>A <i>factorization</i> of <math><mrow><mi>n</mi><mo>∈</mo><mi>S</mi></mrow></math> is an expression <math display="block"><mrow><mi>n</mi><mo>=</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow></mrow></math>of <math><mi>n</mi></math> as a sum of generators of <math><mi>S</mi></math>, and the <i>length</i> of a factorization is the sum <math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>q</mi><mi>k</mi></msub></mrow></math>.</p><p>Writing a factorization as <math><mrow><mi mathvariant="normal" class="bf">q</mi><mo>=</mo><mo>(</mo><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>)</mo></mrow></math>, the <i>set of factorizations</i> of <math><mi>n</mi></math> is <span class="f-wid"><math display="block"><mrow><mrow><msub><mi mathvariant="normal" class="sf">Z</mi><mi>S</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mo>{</mo><mi mathvariant="normal" class="bf">q</mi><mo>∈</mo><msubsup><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow><mi>k</mi></msubsup><mo>:</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>=</mo><mi>n</mi><mo>}</mo></mrow></math></span><span class="f-nar"><math display="block"><mtable columnalign="right left"><mtr><mtd><mrow><msub><mi mathvariant="normal" class="sf">Z</mi><mi>S</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow></mtd><mtd><mrow><mo>=</mo><mo>{</mo><mi mathvariant="normal" class="bf">q</mi><mo>∈</mo><msubsup><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow><mi>k</mi></msubsup><mo>:</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mspace width="1.1em"></mspace><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>=</mo><mi>n</mi><mo>}</mo></mrow></mtd></mtr></mtable></math></span>When there is no uncertainty regarding <math><mi>S</mi></math>, we simply write <math><mrow><mi mathvariant="normal" class="sf">Z</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>.</p><p class="ex">In <math><mrow><mo>⟨</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo>⟩</mo></mrow></math>, <math><mrow><mn>100</mn><mo>=</mo><mrow><mrow><mn>20</mn><mo>·</mo><mn>5</mn></mrow><mo>+</mo><mrow><mn>0</mn><mo>·</mo><mn>9</mn></mrow><mo>+</mo><mrow><mn>0</mn><mo>·</mo><mn>12</mn></mrow></mrow></mrow></math> is a factorization of length 20, and <math><mrow><mn>100</mn><mo>=</mo><mrow><mrow><mn>14</mn><mo>·</mo><mn>5</mn></mrow><mo>+</mo><mrow><mn>2</mn><mo>·</mo><mn>9</mn></mrow><mo>+</mo><mrow><mn>1</mn><mo>·</mo><mn>12</mn></mrow></mrow></mrow></math> is one of length 17.</p>
+</div>
+<div class="pop" id="pop-len" popover aria-labelledby="pop-len-t">
+  <button type="button" class="x" popovertarget="pop-len" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-len-t">Length sets</p>
+  <p>The <i>length set</i> of <math><mi>n</mi></math> is the set <span class="f-wid"><math display="block"><mrow><mrow><msub><mi mathvariant="normal" class="sf">L</mi><mi>S</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow><mo>=</mo><mo>{</mo><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>:</mo><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>∈</mo><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mtext>&#x2002;with&#x2002;</mtext><mi>n</mi><mo>=</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>}</mo></mrow></math></span><span class="f-nar"><math display="block"><mtable columnalign="right left"><mtr><mtd><mrow><msub><mi mathvariant="normal" class="sf">L</mi><mi>S</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo></mrow></mtd><mtd><mrow><mo>=</mo><mo>{</mo><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>:</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mspace width="1.1em"></mspace><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>∈</mo><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mtext>&#x2002;with&#x2002;</mtext></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mspace width="1.1em"></mspace><mi>n</mi><mo>=</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>}</mo></mrow></mtd></mtr></mtable></math></span>of all possible factorization lengths of <math><mi>n</mi></math>. When there can be no confusion, we simply write <math><mrow><mi mathvariant="normal" class="sf">L</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow></math>.</p><p class="ex">No factorization of 100 in <math><mrow><mo>⟨</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo>⟩</mo></mrow></math> has length 18 or 19: <math><mrow><mi mathvariant="normal" class="sf">L</mi><mo>(</mo><mn>100</mn><mo>)</mo><mo>=</mo><mo>{</mo><mn>10</mn><mo>,</mo><mn>11</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>17</mn><mo>,</mo><mn>20</mn><mo>}</mo></mrow></math>.</p>
+</div>
+<div class="pop" id="pop-gap" popover aria-labelledby="pop-gap-t">
+  <button type="button" class="x" popovertarget="pop-gap" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-gap-t">Gaps</p>
+  <p>The <i>gaps</i> of <math><mi>S</mi></math> are the elements of its gap set <math><mrow><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>∖</mo><mi>S</mi></mrow></math>, that is, the non-negative integers that are not in <math><mi>S</mi></math>.</p><p class="ex">The gaps of <math><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>⟩</mo></mrow></math> are 1, 2, 3, 5, 6, 9, 10, 13 and 17.</p>
+</div>
+    <p>I then shifted my focus to the game <i>Sylver Coinage</i>, which I approach through the lens of numerical semigroups. This work led to two papers with Vadim Ponomarenko, the second also with Maria Bras-Amorós, and to the version of the game <a href="SylverCoinage/SylverCoinageHome.html">you can play here</a>.</p>
+    <p>Beyond numerical semigroups, I have explored other areas of mathematics, including factorization algorithms, using machine learning to try to predict properties of the integers, and a few cryptography projects. I also truly enjoy teaching mathematics. I started writing notes that introduce students to proof-based mathematics, and I hope one day to put together an introductory algebra textbook for elementary school students. Some of these are projects I’d like to return to.</p>
+  </div>
+
+  <h2>Papers and writing</h2>
+  <ol class="works">
+    <li class="work">
+      <span class="yr">2025</span>
+      <div>
+        <h3>The structure theorem for sets of length for numerical semigroups</h3>
+        <p class="meta">with Christopher O’Neill · <i>Journal of Commutative Algebra</i> 17(1), 31–43</p>
+        <p class="about">Establishes a structure theorem for sets of factorization lengths in numerical semigroups, using Apéry sets and explicit bounds. It grew out of my master’s thesis.</p>
+        <p class="lk"><a target="_blank" rel="noopener" href="https://doi.org/10.1216/jca.2025.17.31">DOI</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2311.05786">arXiv</a></p>
+        <figure class="fig f1">
+          <div class="pair" role="img" aria-label="Two grids of five by five boxes. On the left, the numbers 0 to 24 arranged by remainder mod 5, with the gaps of ⟨4, 7⟩, which are 1, 2, 3, 5, 6, 9, 10, 13 and 17, as filled boxes. On the right, for each of 100 to 104, the lengths 20 down to 16, with the lengths missing from its length set as filled boxes. The filled boxes sit in the same places in both grids.">
+            <div><div class="g5"><span class="h">0</span><span class="h">1</span><span class="h">2</span><span class="h">3</span><span class="h">4</span><span class="c" >0</span><span class="c x" ></span><span class="c x" ></span><span class="c x" ></span><span class="c" >4</span><span class="c x" ></span><span class="c x" ></span><span class="c" >7</span><span class="c" >8</span><span class="c x" ></span><span class="c x" ></span><span class="c" >11</span><span class="c" >12</span><span class="c x" ></span><span class="c" >14</span><span class="c" >15</span><span class="c" >16</span><span class="c x" ></span><span class="c" >18</span><span class="c" >19</span><span class="c" >20</span><span class="c" >21</span><span class="c" >22</span><span class="c" >23</span><span class="c" >24</span></div><p class="sub">(a) Elements of <math><mrow><msub><mi>S</mi><mi>M</mi></msub><mo>=</mo><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>⟩</mo></mrow></mrow></math> below 25, arranged by equivalence class mod 5.</p></div>
+            <div><div class="g5"><span class="h">100</span><span class="h">101</span><span class="h">102</span><span class="h">103</span><span class="h">104</span><span class="c" >20</span><span class="c x" ></span><span class="c x" ></span><span class="c x" ></span><span class="c" >20</span><span class="c x" ></span><span class="c x" ></span><span class="c" >19</span><span class="c" >19</span><span class="c x" ></span><span class="c x" ></span><span class="c" >18</span><span class="c" >18</span><span class="c x" ></span><span class="c" >18</span><span class="c" >17</span><span class="c" >17</span><span class="c x" ></span><span class="c" >17</span><span class="c" >17</span><span class="c" >16</span><span class="c" >16</span><span class="c" >16</span><span class="c" >16</span><span class="c" >16</span></div><p class="sub">(b) Tops of the length sets of the elements 100, …, 104 ∈ <math><mrow><mi>S</mi><mo>=</mo><mrow><mo>⟨</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo>⟩</mo></mrow></mrow></math>.</p></div>
+          </div>
+          <figcaption>From Figure 1 of the paper, where <math><msub><mi>S</mi><mi>M</mi></msub></math> = <math><mrow><mo>⟨</mo><mn>9</mn><mo>−</mo><mn>5</mn><mo>,</mo><mn>12</mn><mo>−</mo><mn>5</mn><mo>⟩</mo></mrow></math>. The filled boxes sit in the same places in both grids; as the paper says, “this relationship is the heart of Theorem 4.2.”</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="work">
+      <span class="yr">2025</span>
+      <div>
+        <h3>Construction of an endgame rulebook for Sylver Coinage using trees of numerical semigroups</h3>
+        <p class="meta">with Maria Bras-Amorós and Vadim Ponomarenko · <i>Communications in Algebra</i> 53(10), 4053–4062</p>
+        <p class="about">Applies numerical semigroup invariants and tree pruning to compute winning positions in the game of Sylver Coinage.</p>
+        <p class="lk"><a target="_blank" rel="noopener" href="https://doi.org/10.1080/00927872.2025.2456089">DOI</a></p>
+
+      </div>
+    </li>
+    <li class="work">
+      <span class="yr">2022</span>
+      <div>
+        <h3>A heuristic approach to the game of Sylver Coinage</h3>
+        <p class="meta">with Vadim Ponomarenko · <i>Advances in Computer Games</i>, LNCS 13262, 61–70</p>
+        <p class="about">Investigates heuristic strategies and algorithms for game-playing bots in Sylver Coinage, a game invented by John Conway.</p>
+        <p class="lk"><a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-031-11488-5_6">DOI</a></p>
+
+      </div>
+    </li>
+    <li class="work">
+      <span class="yr">2021</span>
+      <div>
+        <h3>Dynamic algorithms in numerical semigroups</h3>
+        <p class="meta">Write-up, San Diego State University, March 2021</p>
+        <p class="about">I examined the existing dynamic algorithms for calculating the factorization set and length set of an element in a numerical semigroup, coded them in Python and compared their runtimes with brute-force methods. It also covers computing the delta set, including a faster, algebraic method using Gröbner bases. This project motivated me to dive deeper into the world of programming and the idea of efficient programming and solutions.</p>
+        <p class="lk"><a target="_blank" rel="noopener" href="dynamicAlgs.pdf">PDF, 21 pages</a></p>
+        <figure class="fig fdyn">
+          <math display="block"><mrow><mi mathvariant="normal" class="sf">L</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><munderover><mo>⋃</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mo>{</mo><mi>ℓ</mi><mo>+</mo><mn>1</mn><mo>:</mo><mi>ℓ</mi><mo>∈</mo><mi mathvariant="normal" class="sf">L</mi><mo>(</mo><mi>n</mi><mo>−</mo><msub><mi>n</mi><mi>i</mi></msub><mo>)</mo><mo>}</mo></mrow></math>
+          <figcaption>For nonzero <math><mrow><mi>n</mi><mo>∈</mo><mi>S</mi></mrow></math>, each length set is built from the length sets of smaller elements. The dynamic algorithm in the write-up stores those and reuses them.</figcaption>
+        </figure>
+      </div>
+    </li>
+  </ol>
+
+  <h2>Sylver Coinage</h2>
+  <p class="playline">Play a friend or one of four bots, with an optional recommended move from an endgame dictionary.</p>
+  <p><a class="go" href="SylverCoinage/SylverCoinageHome.html">Play Sylver Coinage</a></p>
+</article>
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Elsewhere"><a target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a></nav>
+  <div>© 2026 Gilad Moskowitz</div>
+</div></footer>
+</body>
+</html>

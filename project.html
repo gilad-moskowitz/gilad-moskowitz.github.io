@@ -1,104 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
-<title> Projects </title>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel ="stylesheet" type="text/css" href="projectStyle.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Gilad Moskowitz</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shared/site.css">
+<link rel="stylesheet" href="projectStyle.css">
+<script src="project.js" defer></script>
 </head>
-<body class="dark-theme || light-theme" onload="setTheme()">
-<!-- NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
-<nav id="navBar">
-	<ul>
-		<li><a href="index.html">Home</a></li><li>
-		<a class="active" href="">Projects</a></li><li>
-		<a href="#" onclick="checkWidthLink();return false;">Resume</a></li><li>
-		<a href="https://github.com/gilad-moskowitz">github</a></li>
-		<li><div id="revealOnHover">
-			<label class="switch" onchange = "toggleTheme()">
-			<input type="checkbox" id="darkModeSwitch" checked>
-			<span class="slider"></span>
-			</label>
-		<div></li>
-	</ul>
-</nav>
+<body class="draft-d2">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="index.html">Gilad Moskowitz</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="links" id="links">
+    <li><a href="index.html">Home</a></li><li><a href="project.html" aria-current="page">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="resume.html">Résumé</a></li>
+  </ul>
+</div></header>
 
-<div class="collapsible-menu">
-	<input type="checkbox" id="menu">
-	<label for="menu"><img src="menuicon.png" id="menuBarIcon">Menu</label>
-	<div class="menu-content">
-		<ul>
-			<li><a href="index.html">Home</a></li><li>
-			<a class="active" href="">Projects</a></li><li>
-			<a href="#" onclick="checkWidthLink();return false;">Resume</a></li><li>
-			<a href="https://github.com/gilad-moskowitz">github</a></li>
-		</ul>
-	</div>
-</div>
-<!-- END NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
+<main id="main" tabindex="-1">
+<article class="projects">
+  <h1>Projects</h1>
+  <div class="intro"><p>I love building things and exploring new ideas, and not all of them are code. Here you will find the software I have built, tools from my mathematical research, and the creative projects I am working on.</p></div>
+  <section class="cat" aria-labelledby="software">
+    <h2 id="software">Software</h2>
+    <div class="panels">
+      <section class="panel wide" aria-labelledby="resengi">
+        <div class="words">
+          <h3 id="resengi">Resengi</h3>
+          <p>An independent venture for thoughtfully engineered software, started in 2026. Its six open-source Dart and Flutter packages began as reusable, shareable components of On the Docket.</p>
+          <ul class="pkgs" aria-label="Packages"><li><a target="_blank" rel="noopener" href="https://www.resengi.io/page_turn_animation/"><code>page_turn_animation</code></a></li><li><a target="_blank" rel="noopener" href="https://www.resengi.io/hand_drawn_toolkit/"><code>hand_drawn_toolkit</code></a></li><li><a target="_blank" rel="noopener" href="https://www.resengi.io/hand_drawn_analytics/"><code>hand_drawn_analytics</code></a></li><li><a target="_blank" rel="noopener" href="https://pub.dev/packages/analytics_toolkit"><code>analytics_toolkit</code></a></li><li><a target="_blank" rel="noopener" href="https://www.resengi.io/recurrence_kit/"><code>recurrence_kit</code></a></li><li><a target="_blank" rel="noopener" href="https://www.resengi.io/flip_calendar/"><code>flip_calendar</code></a></li></ul>
+        </div>
+        <p class="acts"><a class="go" target="_blank" rel="noopener" href="https://www.resengi.io/opensource.html">Packages and live demos</a><a class="plain" target="_blank" rel="noopener" href="https://www.resengi.io">resengi.io</a></p>
+      </section>
+      <section class="panel" aria-labelledby="echo">
+        <div class="words">
+          <h3 id="echo">Echo Journal</h3>
+          <p><i>AI voice diary for iOS and Android.</i> Co-founded with Mightybyte. I designed and built the AI backend and helped shape the product.</p>
+        </div>
+        
+      </section>
+      <section class="panel" aria-labelledby="docket">
+        <div class="words">
+          <h3 id="docket">On the Docket</h3>
+          <p>A task app with a hand-drawn, notebook look. Tasks can repeat on whatever schedule you need, the calendar turns its pages like a paper one, and built-in analytics turn your tasks into sketched charts and tables. Everything stays on your device.</p>
+        </div>
+        <p class="status">In development</p>
+      </section>
+    </div>
+  </section>
+  <section class="cat" aria-labelledby="math">
+    <h2 id="math">Math tools</h2>
+    <div class="panels">
+      <section class="panel" aria-labelledby="sylver">
+        <div class="words">
+          <h3 id="sylver">Sylver Coinage</h3>
+          <p>Play a friend or one of four bots, with an optional recommended move from an endgame dictionary.</p>
+        </div>
+        <p class="acts"><a class="go" href="SylverCoinage/SylverCoinageHome.html">Play Sylver Coinage</a></p>
+      </section>
+      <section class="panel" aria-labelledby="testing">
+        <div class="words">
+          <h3 id="testing">Sylver Coinage Testing Package</h3>
+          <p>Designed for testing bots at Sylver Coinage: Python code for creating an environment to play, write and train bots for the game.</p>
+        </div>
+        <p class="acts"><a class="plain" target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz/SylverCoinage/tree/master/testingPackage">GitHub</a></p>
+      </section>
+      <section class="panel" aria-labelledby="numsg">
+        <div class="words">
+          <h3 id="numsg">Numerical Semigroup Python Package</h3>
+          <p>Designed to work with numerical semigroups in pure Python. Useful for people who want to work in Python as an alternative to Christopher O’Neill’s <a target="_blank" rel="noopener" href="https://github.com/coneill-math/numsgps-sage">SageMath/GAP package</a>.</p>
+        </div>
+        <p class="acts"><a class="plain" target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz/numericalSemigroupPackage">GitHub</a></p>
+      </section>
+    </div>
+  </section>
+  <section class="cat" aria-labelledby="creative">
+    <h2 id="creative">Creative ventures</h2>
+    <div class="panels">
+      <section class="panel" aria-labelledby="novel">
+        <div class="words">
+          <h3 id="novel">A novel in limericks</h3>
+          <p>An illustrated middle-grade novel told in limericks. I have worked with an illustrator to create all the drawings, and the book is now in final editing.</p>
+        </div>
+        <p class="status">Coming soon</p>
+      </section>
+      <section class="panel" aria-labelledby="roguelike">
+        <div class="words">
+          <h3 id="roguelike">A roguelike game</h3>
+          <p>A roguelike game I am designing, inspired by my love of table-top games.</p>
+        </div>
+        <p class="status">Coming soon</p>
+      </section>
+    </div>
+  </section>
+</article>
+</main>
 
-
-
-
-
-<div id="wrapper">
-	<div id="Projects">
-		<h1>Websites:</h1>
-		<ul>
-			<li><div class="thirdPage"><a href="SylverCoinage/SylverCoinageHome.html" target="_blank"><img src="sylverGifVisual.gif" class="puslingImage" id="sylverImage"></a></div><div class="2thirdPage"><a href="SylverCoinage/SylverCoinageHome.html" target="_blank">Sylver Coinage:</a>
-				<p>Designed for playing the game Sylver Coinage and testing strategies against bots. You can upload a bot locally and test it against the current set of bots.</p></div></li>
-			<li><div class="thirdPage"><a href="vigenereCipher/vigenere.html" target="_blank"><img src="vigenereVisual.png" class="puslingImage" id="vigenereImage"></a></div><div class="2thirdPage"><a href="vigenereCipher/vigenere.html" target="_blank">Vigen&egrave;re Cipher:</a>
-				<p>Desinged to encrypt, decrypt, and cryptanalyze text using the Vigen&egrave;re Cipher. </p></li>
-			
-		</ul>
-		<h1>Packages:</h1>
-		<ul>
-			<li><div class="thirdPage"><a href="https://github.com/gilad-moskowitz/SylverCoinage/tree/master/testingPackage" target="_blank"><img src="sylverVisual.png" class="puslingImage" id="sylverImage"></a></div><div class="2thirdPage"><a href="https://github.com/gilad-moskowitz/SylverCoinage/tree/master/testingPackage" target="_blank">Sylver Coinage Testing Package:</a>
-				<p>Designed for testing bots at the game Sylver Coinage. Python code for creating an environment to play, write, and train bots at playing the game.</p></div></li>
-			<li><div class="thirdPage"><a href="https://github.com/gilad-moskowitz/numericalSemigroupPackage" target="_blank"><img src="mcnuggetVisual.jpg" class="puslingImage" id="sylverImage"></a></div><div class="2thirdPage"><a href="https://github.com/gilad-moskowitz/numericalSemigroupPackage" target="_blank">Numerical Semigroup Python Package:</a>
-				<p>Designed to work with numerical semigroups in pure Python. Useful for people that want to work in Python as an alternate using the <span id="shoutOutChris" title="Credit to Christopher O'Neill" onclick="location.href = 'https://github.com/coneill-math/numsgps-sage'">SageMath/Gap Package</span>.</p></div></li>
-			
-		</ul>
-	</div>
-</div>
-
-<script src="homepageJavascript.js"></script> 
-<script>
-function setTheme() {
-	if(localStorage.myTheme == "light"){
-		document.body.classList.toggle("dark-theme");
-		document.getElementById("darkModeSwitch").checked = false;
-	}
-}
-
-
-var menuCount = 0;
-function removeCheck() {
-	if(menuCount > 1){
-		document.getElementById("menu").checked = false;
-		menuCount = 0;
-	}
-	else
-		menuCount ++;
-}
-document.body.addEventListener("click", removeCheck);
-
-
-function checkWidthLink(){
-	let checkedWindowWidth = (window.innerWidth > 0) ? window.innerWidth : screen.width;
-	if(checkedWindowWidth > 650){
-		location.href = 'resume.html';
-	}
-	else {
-		// location.href = 'moskowitzResume.pdf';
-		location.href = 'resume.html';
-	}
-}
-</script>
-
+<footer><div class="wrap">
+  <nav aria-label="Elsewhere"><a target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a></nav>
+  <div>© 2026 Gilad Moskowitz</div>
+</div></footer>
 </body>
-
-
 </html>

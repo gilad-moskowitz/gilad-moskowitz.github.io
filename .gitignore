@@ -1,0 +1,3 @@
+# The About Me book, built from book_app/ (see book_app/README.md). Build it
+# here to preview the site locally; the deploy workflow builds it for the site.
+/book/

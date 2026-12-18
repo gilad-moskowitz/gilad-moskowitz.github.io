@@ -1,0 +1,65 @@
+name: Deploy
+
+# Builds the site, the About Me book included, and deploys it to GitHub
+# Pages from main. Pull requests run the build without deploying.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The commit the Dart team's publish workflow pins (v4.4).
+      - uses: flutter-actions/setup-flutter@6e2468fd827c4a7337cd4b835a6049b78bc0bd1f
+        with:
+          # Pinned Flutter version. Bump when you upgrade locally.
+          version: 3.50.3
+
+      # Every tracked file is served except the book's Flutter source and the
+      # repository's own files.
+      - name: Copy the static files
+        run: |
+          mkdir _site
+          git ls-files -z -- ':(exclude)book_app' \
+            ':(exclude).github' ':(exclude).gitignore' \
+            | xargs -0 cp --parents -t _site
+
+      - name: Build the book
+        working-directory: book_app
+        run: |
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn \
+            --output=../_site/book
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

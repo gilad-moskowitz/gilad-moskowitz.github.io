@@ -1,180 +1,528 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé · Gilad Moskowitz</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+/* Literata: the files that ship with the book (book/assets/fonts), so no font comes from another site. */
+@font-face{font-family:"Literata";src:url(book/assets/fonts/Literata-Regular.ttf) format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url(book/assets/fonts/Literata-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Literata";src:url(book/assets/fonts/Literata-SemiBold.ttf) format("truetype");font-weight:600;font-style:normal;font-display:swap}
+:root{color-scheme:light;
+  --paper:#fcf9f3; --band:#f3ebdd; --soft:#f4eee4;
+  --ink:#2b2620; --muted:#6e6356; --rule:#e4d9c8;
+  --navy:#22304a; --cream:#f8f1e5; --gold:#e3c47c;
+  --head:#22304a; --link:#a14d14; --rust:#b85a1b; --rust-text:#a14d14;
+  --apps-text:#a14d14; --math-text:#7f600f; --lt:var(--rust-text);  /* text shades of the theme colours: AA contrast on their tints (Gilad, 2026-12-17) */
+  --ai:#2f5fb3; --arch:#2f7558; --apps:#b85a1b; --lead:#7a4d91; --math:#8f6c12;
+  --lc:var(--rust);
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --nav-h:60px; --lens-h:59px; --w:1060px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0}
+h2{color:var(--head);font-size:1.65rem}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:6px;z-index:50;font-family:var(--sans)}.skip:focus{top:8px}
+button{font:inherit;color:inherit}
+.ui,.dates,.pill,.note,.lk{font-family:var(--sans)}
 
-<title> Resume </title>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel ="stylesheet" type="text/css" href="resumeStyle.css">
+/* nav */
+.nav{position:sticky;top:0;z-index:30;height:var(--nav-h);background:color-mix(in srgb,var(--paper) 95%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--head);text-decoration:none}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-family:var(--sans)}
+.links a{color:var(--muted);font-size:.95rem;font-weight:500;padding:6px 0;position:relative;text-decoration:none}
+.links a:hover{color:var(--ink)}
+.links a[aria-current]{color:var(--ink)}
+.links a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rust);border-radius:1px}
+.burger{display:none;background:none;border:0;width:44px;height:44px;margin-right:-10px;cursor:pointer;color:var(--ink)}
+.burger svg{width:24px;height:24px}
+@media(max-width:720px){.burger{display:block}.links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px 24px 12px}.links.open{display:flex}.links a{display:block;padding:12px 0;font-size:1.05rem}.links a[aria-current]::after{display:none}.links a[aria-current]{color:var(--rust)}}
 
+/* photo */
+.hero{position:relative;color:#fff;background:var(--navy) url(pictures/zionResume.jpg) center 42%/cover no-repeat;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(24,34,54,.93) 0%,rgba(24,34,54,.84) 34%,rgba(24,34,54,.38) 66%,rgba(24,34,54,.08) 100%),
+  linear-gradient(0deg,rgba(18,26,42,.78) 0%,rgba(18,26,42,0) 34%)}
+.hero-in{padding-top:76px;padding-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,5.4vw,3.4rem);letter-spacing:-.01em}
+.hl{margin:10px 0 0;font:500 1.08rem/1.45 var(--sans);color:var(--gold)}
+.sum{margin:16px 0 0;max-width:56ch;color:#eef0f4;font-size:1.06rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:22px 0 0;padding:0;list-style:none;font-family:var(--sans);font-size:.95rem}
+.cta a{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
+.cta a:hover{text-decoration-color:#fff}
+.cta a.primary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--cream);color:var(--navy);font-weight:600;text-decoration:none}
+.cta a.primary:hover{background:#fff}
+.cta svg{width:16px;height:16px;flex:none}
+.avail{margin:16px 0 0;font:italic .98rem/1.5 var(--serif);color:#dfe4ec}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;padding-top:22px;padding-bottom:30px}
+.glance div{border-top:1px solid rgba(255,255,255,.28);padding-top:12px}
+.glance b{display:block;font-family:var(--serif);font-size:1.75rem;font-weight:600;color:var(--gold);line-height:1.1}
+.glance span{font:.86rem/1.35 var(--sans);color:#dfe4ec;display:block;margin-top:5px}
+.credit{position:absolute;right:16px;bottom:10px;margin:0;font:italic .78rem var(--serif);color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@media(max-width:720px){
+  .hero{background-position:62% 40%}
+  .hero{background-size:auto 600px;background-position:66% -110px}
+  .hero::before{background:linear-gradient(180deg,rgba(24,34,54,0) 0px,rgba(24,34,54,.15) 120px,rgba(24,34,54,.86) 230px,rgba(22,31,49,.97) 420px,#1c273d 100%)}
+  .hero-in{padding-top:170px}
+  .hero h1{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  .credit{top:10px;bottom:auto}
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;padding-bottom:40px}}
+
+
+/* lens bar */
+.lens{position:sticky;top:var(--nav-h);z-index:20;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 6px 16px -14px rgba(60,40,20,.45);font-family:var(--sans)}
+.lens .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.lens label{font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;border-radius:999px;border:1px solid var(--rule);background:#fff;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.chip:hover{border-color:var(--c)}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.chip[aria-pressed=true] i{background:#fff}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.status[hidden]{display:none}
+#count{color:var(--muted);font-variant-numeric:tabular-nums}
+.mini{min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:#fff;cursor:pointer;font-size:.88rem}
+.mini:hover{border-color:var(--lc)}
+@media(max-width:720px){.lens{position:relative;top:auto}.lens.on{position:sticky;top:var(--nav-h)}.lens .wrap{flex-wrap:wrap;gap:6px;padding:8px 16px}.lens label{display:none}.chips{display:contents}.chip{min-height:34px;padding:4px 11px;font-size:.86rem}.chip i{display:none}.status{margin-left:auto;gap:6px}.mini{min-height:34px;padding:4px 10px}}
+@media(max-width:380px){.lens .wrap{padding:8px 14px}.chip{padding:4px 9px;font-size:.8rem}.mini{padding:4px 8px;font-size:.82rem}}
+
+/* sheet + columns */
+.sheet{background:var(--paper)}
+.cols{padding-bottom:20px}
+.pitch{margin:28px 0 0;padding:16px 18px;border-radius:10px;background:color-mix(in srgb,var(--lc) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--lc) 30%,transparent)}
+.pitch[hidden]{display:none}
+.pitch b{color:var(--lt);font-family:var(--sans)}.pitch small{color:var(--muted);font:.88rem var(--sans);margin-left:8px}
+.pitch p{margin:4px 0 0}
+section.s{padding:44px 0 4px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--head);margin-bottom:6px}
+.sh small{color:var(--muted);font:.88rem var(--sans)}
+.dates{color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* entries */
+.job{position:relative;padding:24px 0 6px}
+.jh{display:flex;justify-content:space-between;align-items:baseline;gap:2px 16px;flex-wrap:wrap}
+.jh h3{font-size:1.22rem}.jh h3 a{color:var(--ink);text-decoration:none}.jh h3 a:hover{color:var(--link)}
+.role{margin:2px 0 0;font-style:italic}
+.pill{display:inline-block;font-style:normal;font-size:.74rem;font-weight:600;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:.12em}
+.intro{margin:8px 0 0;color:var(--muted)}
+.pts{list-style:none;margin:10px 0 0;padding:0}
+.pts li{position:relative;padding:6px 10px 6px 22px;margin:1px 0;border-radius:6px;transition:opacity .25s,background-color .25s,box-shadow .25s}
+.pts li::before{content:"";position:absolute;left:8px;top:1.02em;width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.hit{background:color-mix(in srgb,var(--lc) 11%,transparent);box-shadow:inset 3px 0 0 var(--lc)}
+.pts li.hit::before{background:var(--lc)}
+.miss{opacity:.42}
+.cur{outline:2px solid var(--lc);outline-offset:2px}
+.used{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 22px;padding:0;list-style:none}
+.sk{display:inline-block;line-height:1.5;font:.78rem/1.5 var(--sans);padding:2px 9px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--muted);cursor:pointer}
+.sk:hover{color:var(--ink);border-color:var(--muted)}
+.sk[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+.job.old h3{font-size:1.08rem}.job.old .pts{font-size:.96rem}
+.roles{margin-top:6px}
+.rb{position:relative;margin-top:16px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:2px 16px;flex-wrap:wrap}
+.rh h4{font-size:1.04rem;color:var(--head)}
+.rb .pts{margin-top:4px}
+.promo{margin:12px 0 0;font:600 .78rem var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--rust-text)}  /* darker rust: AA contrast at this size (Gilad, 2026-12-17) */
+
+/* the dated line: drawn beside the entries, dates written along it */
+.exp{position:relative;padding-left:100px}
+.now{height:40px}
+.tl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.tl .gap{stroke:color-mix(in srgb,var(--navy) 40%,transparent);stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round}
+.tl .today{stroke:color-mix(in srgb,var(--rust) 60%,transparent);stroke-width:1.5}
+.tl .nowt{font:700 10.5px var(--sans);letter-spacing:.08em;fill:var(--rust-text)}
+.tl .ln{stroke:var(--navy);stroke-width:2.5;stroke-linecap:round}
+.tl .st{fill:var(--navy);stroke:var(--paper);stroke-width:2.5}
+.tl .en,.tl .tk{fill:var(--paper);stroke:var(--navy);stroke-width:2}
+.tl .ar{fill:var(--navy)}
+.tl text{font:600 var(--fs,10.5px) var(--sans);letter-spacing:.06em;fill:var(--muted)}
+.tl g{transition:opacity .2s}
+.tl g *{transition:stroke .2s,fill .2s,stroke-width .2s}
+.tl g.hov .ln{stroke:var(--rust);stroke-width:3.5}.tl g.hov .st,.tl g.hov .ar{fill:var(--rust)}.tl g.hov .en,.tl g.hov .tk{stroke:var(--rust)}.tl g.hov text{fill:var(--rust-text)}
+.tl g.hit .ln{stroke:var(--lc)}.tl g.hit .st,.tl g.hit .ar{fill:var(--lc)}.tl g.hit .en,.tl g.hit .tk{stroke:var(--lc)}.tl g.hit text{fill:var(--lt)}
+.tl g.miss{opacity:.28}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:600px){.exp{padding-left:64px}.pts li{padding-left:18px}.pts li::before{left:5px}.used{margin-left:18px}}
+
+/* projects */
+.feat{display:grid;grid-template-columns:minmax(0,1fr);padding:20px 0 6px;transition:opacity .25s,background-color .25s,box-shadow .25s;border-radius:6px}
+.feat h3,.pk h3{font-size:1.12rem}
+.feat p,.pk p{margin:4px 0 0}
+.lk{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;font-size:.9rem}
+.subh{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:26px 0 4px}
+.subh h3{font-size:1.15rem;color:var(--head)}
+.subh a{font:.9rem var(--sans)}
+.pkgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pk{padding:14px 10px 14px 0;border-top:1px solid var(--rule);transition:opacity .25s,background-color .25s,box-shadow .25s}
+.pk h3 code{font:600 .95rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--head)}
+.pk p{font-size:.96rem;color:var(--muted)}
+.pk.hit,.feat.hit{padding-left:12px}
+@media(max-width:720px){.pkgs{grid-template-columns:minmax(0,1fr)}}
+
+/* skills */
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;margin-top:16px}
+.sgrid h3{font:600 .9rem var(--sans);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sgrid h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sgrid .used{margin:0}
+.sgrid .sk{font-size:.86rem;padding:4px 11px;color:var(--ink)}
+@media(max-width:820px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* publications + education */
+.pubs{list-style:none;margin:4px 0 0;padding:0}
+.pub{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 10px;border-radius:8px;transition:opacity .25s,background-color .25s,box-shadow .25s}
+.yrb{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--math-text)}
+.pub .t{font-size:1.06rem;line-height:1.4}
+.pub .m{color:var(--muted);font-size:.95rem;margin-top:3px}
+.pub details{margin-top:4px;font-size:.95rem}
+.pub summary{cursor:pointer;color:var(--link);display:inline;font:.9rem var(--sans)}
+.pub details p{margin:6px 0 0}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:6px}
+.ed{padding:16px 10px 12px 0;border-radius:8px;transition:opacity .25s,box-shadow .25s,background-color .25s}
+.ed .deg{font-size:1.1rem;color:var(--head);line-height:1.3;font-weight:600}
+.ed p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.ed.hit,.pub.hit{box-shadow:inset 3px 0 0 var(--lc);padding-left:14px}
+@media(max-width:720px){.edu{grid-template-columns:minmax(0,1fr)}.pub{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* beyond */
+.band{background:var(--band);margin-top:50px;padding:40px 0 46px}
+.band h2{margin-bottom:6px}
+.band .lede{color:var(--muted);margin:0;max-width:60ch}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px}
+.bgrid div{border-top:2px solid color-mix(in srgb,var(--rust) 55%,transparent);padding-top:10px}
+.bgrid b{display:block;font-size:1.04rem;color:var(--head)}
+.bgrid span{display:block;margin-top:4px;font-size:.95rem;color:var(--muted)}
+@media(max-width:820px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--navy);color:#cfd6e2;padding:28px 0 34px;text-align:center;font:.9rem var(--sans)}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-bottom:8px}
+footer a{color:#eef1f6}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.nav,.lens,.pitch,.cta,footer,.burger,.tl,.now,.credit{display:none!important}.hero{background:none!important;color:#000}.hero::before{display:none}.hero *{color:#000!important}.exp{padding-left:0}.sr{position:static;width:auto;height:auto;clip:auto}.miss{opacity:1}}
+</style>
 </head>
-<body class="dark-theme || light-theme" onload="setTheme()">
-<!-- NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
-<nav id="navBar">
-	<ul>
-		<li><a href="index.html">Home</a></li><li>
-		<a href="project.html">Projects</a></li><li>
-		<a class="active" href="https://gilad-moskowitz.github.io/moskowitzResume.pdf" target="_blank">Resume (pdf)</a></li><li>
-		<a href="https://github.com/gilad-moskowitz">github</a></li>
-		<li><div id="revealOnHover">
-			<label class="switch" onchange = "toggleTheme()">
-			<input type="checkbox" id="darkModeSwitch" checked>
-			<span class="slider"></span>
-			</label>
-		<div></li>
-	</ul>
-</nav>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="index.html">Gilad Moskowitz</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="links" id="links">
+    <li><a href="index.html">Home</a></li><li><a href="project.html">Projects</a></li><li><a href="research.html">Research</a></li><li><a href="resume.html" aria-current="page">Résumé</a></li>
+  </ul>
+</div></header>
 
-<div class="collapsible-menu">
-	<input type="checkbox" id="menu">
-	<label for="menu"><img src="menuicon.png" id="menuBarIcon">Menu</label>
-	<div class="menu-content">
-		<ul>
-			<li><a href="index.html">Home</a></li><li>
-			<a href="project.html">Projects</a></li><li>
-			<a class="active" href="">Resume</a></li><li>
-			<a href="https://github.com/gilad-moskowitz">github</a></li>
-		</ul>
-	</div>
+<section class="hero" aria-label="Introduction">
+  <div class="wrap hero-in">
+    <h1>Gilad Moskowitz</h1>
+    <p class="hl">Senior machine learning engineer · Applied AI, RAG and backend architecture</p>
+    <p class="sum">I design and deliver AI systems, backend services and reusable infrastructure. Five years of enterprise engineering and project-based consulting, combining hands-on engineering with architectural guidance, mathematical research and technical mentorship.</p>
+    <ul class="cta">
+      <li><a class="primary" target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>gilad.moskowitz@gmail.com</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a></li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a></li>
+      <li><a target="_blank" rel="noopener" href="https://www.resengi.io">Resengi</a></li>
+    </ul>
+    <p class="avail">Open to full-time and contract work. Based in San Diego; remote preferred, hybrid considered.</p>
+  </div>
+  <div class="wrap glance">
+    <div><b>5+ years</b><span>of enterprise machine learning and software engineering</span></div>
+    <div><b>28 months</b><span>from QA intern to senior machine learning engineer</span></div>
+    <div><b>6</b><span>open-source Dart and Flutter packages</span></div>
+    <div><b>3</b><span>coauthored mathematics research papers</span></div>
+  </div>
+  <p class="credit">Zion National Park, one of my photos</p>
+</section>
+
+<div class="lens" role="region" aria-label="Highlight by theme"><div class="wrap">
+  <label>Show me</label>
+  <div class="chips" id="lenses" role="group" aria-label="Themes"></div>
+  <div class="status" id="status" hidden><button class="mini" id="next" aria-label="Next highlight">Next <span id="count"></span> ↓</button><button class="mini" id="clear" aria-label="Clear highlight">✕</button></div>
+</div></div>
+
+<div class="sheet">
+<main id="main" class="wrap cols">
+  <div class="body">
+    <div class="pitch" id="pitch" aria-live="polite" hidden></div>
+
+    <section class="s" id="experience">
+      <div class="sh"><h2>Experience</h2></div>
+      <div class="exp" id="exp"></div>
+    </section>
+
+    <section class="s" id="projects">
+      <div class="sh"><h2>Selected projects</h2><small>Products and open source</small></div>
+      <div id="proj"></div>
+    </section>
+
+    <section class="s" id="skills">
+      <div class="sh"><h2>Skills</h2><small>Click a skill to see where I used it</small></div>
+      <div class="sgrid" id="skl"></div>
+    </section>
+
+    <section class="s" id="publications">
+      <div class="sh"><h2>Publications</h2></div>
+      <ol class="pubs" id="pubs"></ol>
+    </section>
+
+    <section class="s" id="education">
+      <div class="sh"><h2>Education</h2></div>
+      <div class="edu" id="edu"></div>
+    </section>
+  </div>
+</main>
+
+<section class="band" aria-labelledby="beyond"><div class="wrap">
+  <h2 id="beyond">Beyond work</h2>
+  <p class="lede">The same love of puzzles and people, off the clock.</p>
+  <div class="bgrid">
+    <div><b>A novel in limericks</b><span>An illustrated middle-grade novel told in limericks, now in final editing.</span></div>
+    <div><b>A roguelike game</b><span>Designing a choice-driven roguelike inspired by table-top games.</span></div>
+    <div><b>Photography</b><span>Traveling to places with beautiful nature, camera in hand. The photo at the top is from Zion.</span></div>
+    <div><b>Game nights</b><span>A regular game night with friends, board games or otherwise.</span></div>
+  </div>
+</div></section>
 </div>
-<!-- END NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
 
+<footer><div class="wrap">
+  <nav aria-label="Elsewhere"><a target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a></nav>
+  <div>© 2026 Gilad Moskowitz</div>
+</div></footer>
 
-<div id="wrapper">
-	<div id="Resume">
-		<div class="wholePage" style="text-align:center"><h1 style="font-family: Helvetica">Gilad Moskowitz</h1></div>
-		<div class="wholePage" style="text-align:left"><h3><b>EDUCATION</b></h3></div>
-		<div class="halfPage" style="text-align: left"><a href="https://www.sdsu.edu/" target="_blank"><b>SDSU</b></a>, San Diego, CA</div>
-		<div class="halfPage" style="text-align: right">2019 - present</div>
-		<div class="wholePage" style="text-align:left"><i>Applied Mathematics, concentration Communication Systems M.S.</i></div>
-		<div class="halfPage" style="text-align: left"><a href="https://www.ucla.edu/" target="_blank"><b>UCLA</b></a>, Los Angeles, CA</div>
-		<div class="halfPage" style="text-align: right">Graduated: June 2017</div>
-		<div class="wholePage" style="text-align:left"><i>Mathematics B.S. and Chemistry B.S.</i></div>
-		<div class="wholePage"><br><br></div>
-		<div class="wholePage" style="text-align:left">
-			<h3><b>PROJECTS (Starting with my favorite)</b></h3>
-			<ul>
-				<!-- Sylver Coinage Project -->
-				<li><b>Sylver Coinage strategies and optimizations, with Professor Vadim Ponomarenko</b></li>
-				<ul>
-					<li>Created a <a href="https://github.com/gilad-moskowitz/SylverCoinage/tree/master/testingPackage" target="_blank">Python environment</a> for testing bots and training ML models that play the game Sylver Coinage</li>
-					<li>Coded several Python bots to try and find an optimized strategy for the game</li>
-					<li>Created a <a href="https://gilad-moskowitz.github.io/SylverCoinage/SylverCoinageHome.html" target="_blank">website</a> where people can play the game against other humans locally, or against preprogrammed bots. Also allows users to upload their own JavaScript code for a bot and test it</li>
-				</ul>
-				<br>
-				<!-- Numerical Semigroup Python Package -->
-				<li><a href="https://github.com/gilad-moskowitz/numericalSemigroupPackage" target="_blank"><b>Numerical Semigroup Python Package</b></a></li>
-				<ul>
-					<li>Wrote a package with a numerical semigroup class that allows users to do numerical semigroup math in Python</li>
-				</ul>
-				<br>
-				<!-- Vigenere Cipher -->
-				<li><b>Vigenere Cipher Cryptanalysis</b></li>
-				<ul>
-					<li>Created a <a href="https://gilad-moskowitz.github.io/vigenereCipher/vigenere.html" target="_blank">website</a> that encrypts and decrypts messages using the Vigenere Cipher</li>
-					<li>Can also crpytanalyze messages encrypted with the Vigenere Cipher to find the plaintext and key used</li>
-				</ul>
-				<br>
-				<!-- Dynamic Algorithms -->
-				<li><b><a href="dynamicAlgs.pdf" target="_blank">Dynamic Algorithms in Numerical Semigroups</a></b></li>
-				<ul>
-					<li>Used SageMath to code several new and existing <a href="https://github.com/gilad-moskowitz/max-length-functions" target="_blank">algorithms</a> for properties of numerical semigroups and compared their runtimes</li>
-				</ul>
-			</ul>
-			<br>
-			<h3><b>MATHEMATICAL RESEARCH</b></h3>
-			<ul>
-				<!-- Thesis Project -->
-				<li><b>The structure theorem for sets of length for numerical semigroups, with Professor Chris O'Neill</b></li>
-				<ul>
-					<li>Wrote several algorithms using Python and SageMath to examine properties of numerical semigroups</li>
-					<li>Developed a series of general proofs to solve a long open problem for certain properties of numerical semigroups</li>
-				</ul>
-				<br>
-				<!-- ML Project -->
-				<li><b>Machine Learning to determine if the Mobius function is solvable in polynomial time, with Professor Huan Qin</b></li>
-				<ul>
-					<li>Wrote Python programs to generate the data set, create and train the NN model, and test the accuracy of the model</li>
-				</ul>
-			</ul>
-			<br>
-		</div>
-		<div class="wholePage" style="text-align: left"><h3><b>WORK EXPERIENCE</b></h3></div>
-		<!-- SDSU TA -->
-		<div class="halfPage" style="text-align: left"><b><a href="https://math.sdsu.edu/" target="_blank">San Diego State University</a></b>, San Diego, CA</div>
-		<div class="halfPage" style="text-align: right">August 2019 - Present</div>
-		<div class="wholePage">
-		<i>Graduate Teaching Assistant:</i>
-		<ul style="margin: 5px">
-			<li>Teaching Calculus II to college students via lecture during small sections and office hours</li>
-		</ul>
-		</div>
-		<!-- Canyon Crest Teaching -->
-		<div class="halfPage" style="text-align: left"><b><a href="https://cc.sduhsd.net/" target="_blank">Canyon Crest Academy</a></b>, San Diego, CA</div>
-		<div class="halfPage" style="text-align: right">April 2019 - June 2019</div>
-		<div class="wholePage">
-		<i>Long Term Substitute Teacher:</i>
-		<ul style="margin: 5px">
-			<li>Teaching high-school mathematics with all the responsibilities of a tenured teacher</li>
-		</ul>
-		</div>
-		<!-- HSL Ventures -->
-		<div class="halfPage" style="text-align: left"><b><a href="https://www.hslventures.com/" target="_blank">HSL Ventures</a></b>, Los Angeles, CA</div>
-		<div class="halfPage" style="text-align: right">Sept 2016 - June 2018</div>
-		<div class="wholePage">
-		<i>Market Analyst and Expansion Consultant:</i>
-		<ul style="margin: 5px">
-			<li>Used functions of Excel spreadsheets (e.g. vlookups, macros, pivot tables) to aggregate and analyze data, including the viability and profit of potential purchases, then generated visualizations and presented analysis to senior management, leading to multiple profitable purchases, some with 40% ROI</li>
-			<li>Analyzed the merit of new marketplaces, facilitated expansion onto the profitable marketplaces, and evaluated and selected useful tools for the continued growth and expansion of the company</li>
-		</ul>
-		</div>
-		<!-- Crinetics -->
-		<div class="halfPage" style="text-align: left"><b><a href="https://crinetics.com/" target="_blank">Crinetics Pharmaceuticals, Inc.</a></b>, San Diego, CA</div>
-		<div class="halfPage" style="text-align: right">Sept 2016 - June 2018</div>
-		<div class="wholePage">
-		<i>Research Assistant:</i>
-		<ul style="margin: 5px; margin-left: -10px;"><u>Business Development Support:</u></ul>
-		<ul style="margin: 5px">
-			<li>Assisted the CEO in market research, capitalizations, documentation, and organization of pharmaceutical sales</li>
-			<li>Examined the various strategies used for sales and growth by the largest pharmaceutical companies</li>
-		</ul>
-		<ul style="margin: 5px; margin-left: -10px;"><u>Scientific Research:</u></ul>
-		<ul style="margin: 5px">
-			<li>Developed my own project which generated a series of biosensors designed to report receptor structural changes upon binding to ligands and used them to develop a FRET based assay</li>
-		</ul>
-		<br>
-		</div>
-		<div class="wholePage" style="text-align: left"><h3><b>OTHER SKILLS</b></h3></div>
-		<div class="wholePage" style="text-align: left">
-		<ul><li><b>Computer Languages/Tools:</b> Python, SageMath, JavaScript, HTML, CSS, C++, Git, Tableau, Microsoft Office suite</li></ul>
-		</div>
-	</div>
-</div>
-<div class="wholePage"><br><br><br><br><br></div>
-
-<script src="homepageJavascript.js"></script> 
 <script>
-function setTheme() {
-	if(localStorage.myTheme == "light"){
-		document.body.classList.toggle("dark-theme");
-		document.getElementById("darkModeSwitch").checked = false;
-	}
-}
+{
+const LENSES = [
+  {k:"ai", n:"AI & ML", c:"--ai", p:"Production RAG infrastructure, LLM evaluation workflows, AI backends for enterprise and consumer products, and forecasting and anomaly detection research."},
+  {k:"arch", h:"architecture", n:"Architecture", c:"--arch", p:"Backend services in Python and Go, reusable APIs and service templates, Kubernetes deployments, and architecture guidance for agencies and early-stage teams."},
+  {k:"apps", n:"Apps", full:"Apps & open source", c:"--apps", p:"A released AI app on iOS and Android, six open-source Flutter packages and a local-only task app in development."},
+  {k:"lead", h:"leadership", n:"Leadership", c:"--lead", p:"Cross-team coordination, coding guidelines, recurring mentorship, technical hiring assessments and a company-wide talk on working with LLMs."},
+  {k:"math", h:"research", n:"Research & teaching", c:"--math", p:"Three coauthored papers on numerical semigroups and Sylver Coinage, an M.S. in Applied Mathematics, and teaching mathematics at high school and university."}
+];
+const P = (t, l, s) => ({t, l, s});
+const JOBS = [
+  {id:"resengi", org:"Resengi", url:"https://www.resengi.io", role:"Founder and software engineer", type:"Self-employed", dates:"Feb 2026 – present",
+   intro:"An independent venture building software products and reusable open-source tooling, with an emphasis on maintainability, privacy-conscious design and engineering quality.",
+   pts:[P("Published six open-source Dart and Flutter packages across interactive animation, visual components, calendar functionality and analytical computing.","apps",["Dart","Flutter","Open source"]),
+        P("Designed the mathematics behind realistic, gesture-driven page turning and a reusable hand-drawn design system.","apps math",["Applied mathematics","Flutter"]),
+        P("Built a renderer-independent analytical query engine and a complementary visualization layer.","arch apps",["Dart","Software architecture"]),
+        P("Developing a local-only, privacy-first task app from the same shared components.","apps",["Flutter"]),
+        P("Pair AI-assisted development with defined coding standards, iterative review, and automated and manual testing.","arch",["Test automation"]),
+        P("Offer AI engineering, architecture and software development consulting.","ai arch",["Software architecture"])]},
+  {id:"genai", org:"GenAI.Labs", role:"Principal machine learning engineer", type:"Consultant", dates:"Mar 2025 – present",
+   intro:"AI architecture and engineering mentorship for an early-stage development agency, on a project basis.",
+   pts:[P("Directed the architecture of an initial retrieval-augmented generation (RAG) system, introducing the engineers to retrieval technologies and vector database options.","ai arch",["RAG","Vector databases","Software architecture"]),
+        P("Led recurring mentorship sessions, guided experimentation and reviewed implementations, then handed development and technical knowledge over to the team.","lead",["Mentoring"]),
+        P("Designed technical interview assessments on system design, AI reliability, security and production engineering judgment.","lead ai",["Technical hiring","System design"])]},
+  {id:"mightybyte", org:"Mightybyte", role:"AI engineer", type:"Contract", dates:"Apr 2023 – present",
+   intro:"Specialized engineering and architectural support for an app development agency, focused on Python, AI systems and technical problem-solving.",
+   pts:[P("Co-founded Echo Journal, a voice journaling app on iOS and Android. Designed and built its AI backend, and helped shape product direction, features and user experience.","ai apps",["Python","LLMs"]),
+        P("Developed and deployed backend services on Kubernetes, handled audio processing and security, and improved operational visibility and safeguards for the released app.","arch apps",["Kubernetes","Python"]),
+        P("Provide architectural guidance across selected client projects, including technical estimates, client acquisition and technical hiring.","arch lead",["Software architecture","Technical hiring"])]},
+  {id:"qm", org:"Quantum Metric", role:"Five roles, from QA intern to senior machine learning engineer", type:"Full-time", dates:"Apr 2021 – Nov 2026",
+   intro:"Built AI capabilities, production services and engineering practices for an enterprise analytics platform.",
+   steps:[
+    {short:"QA intern", title:"Software quality assurance analyst intern", d:"Apr 2021 – May 2021",
+     pts:[P("Learned software quality assurance and automated testing, and moved into a full-time role four weeks into a 12-week internship.","",["Test automation"])]},
+    {short:"Automation engineer", title:"Associate software automation engineer", d:"May 2021 – Mar 2022",
+     pts:[P("Developed and deployed automated end-to-end testing suites and reusable API testing infrastructure.","arch",["Test automation"]),
+          P("Built API-based JWT authentication tooling for automated tests, later reused across other projects.","arch",["Test automation"])]},
+    {short:"Associate data scientist", title:"Associate data scientist", d:"Mar 2022 – Aug 2022",
+     pts:[P("Researched and evaluated statistical time-series forecasting approaches with MLflow, laying the groundwork for later anomaly detection work.","ai math",["Forecasting","MLflow","Statistical modeling"]),
+          P("Led an exploratory, cross-functional hackathon project on the usability and search of analytics features.","lead",["Technical leadership"])]},
+    {short:"Data scientist", title:"Data scientist", d:"Aug 2022 – Aug 2023",
+     pts:[P("Developed production-ready Python and gRPC services and their deployment workflows for data science applications.","arch",["Python","gRPC","Microservices"]),
+          P("Researched a forecasting-based anomaly detection approach, weighing models on accuracy, efficiency and configurability, then built and deployed its gRPC service.","ai math",["Anomaly detection","Forecasting","gRPC"]),
+          P("Created reusable Backstage API and gRPC service templates with built-in observability and deployment automation, to simplify service development.","arch lead",["Backstage","gRPC","CI/CD"])]},
+    {short:"Senior ML engineer", title:"Senior machine learning engineer", d:"Aug 2023 – Nov 2026",
+     pts:[P("Designed and implemented AI capabilities for enterprise analytics, including semantic text processing, validation, analytical data modeling and hierarchical classification, and delivered production components for customer-feedback analysis with other teams.","ai",["LLMs"]),
+          P("Architected and deployed production-ready RAG infrastructure for natural-language analytics, including a reusable Go API for embeddings and vector databases that other engineers built on in later AI projects.","ai arch",["RAG","Go","Embeddings","Vector databases"]),
+          P("Built repeatable experimentation and evaluation workflows for LLM applications, comparing approaches on output quality, inference cost and speed.","ai",["Model evaluation","LLMs"]),
+          P("Developed the AI processing and a production-ready backend API for behavioral-data summarization, with telemetry and reliability designed in.","ai arch",["LLMs"]),
+          P("Coordinated cross-team engineering, established the Data Science coding guidelines and served as a go-to resource on LLMs, including a company-wide talk on working with them in practice.","lead",["Technical leadership","LLMs"])]}
+   ]},
+  {id:"sdsu-ta", old:1, org:"San Diego State University", role:"Graduate teaching assistant", type:"Part-time", dates:"Aug 2019 – 2021",
+   pts:[P("Taught Calculus II sections and held office hours.","math",[])]},
+  {id:"cca", old:1, org:"Canyon Crest Academy", role:"Long-term substitute teacher, mathematics", dates:"Apr 2019 – Jun 2019",
+   pts:[P("Taught high school mathematics with the full responsibilities of the classroom teacher.","math",[])]},
+  {id:"hsl", old:1, org:"HSL Ventures", role:"Market analyst and expansion consultant", dates:"Sep 2016 – Jun 2018",
+   pts:[P("Worked with senior management to expand into new marketplaces and establish relationships with new vendors.","",[])]},
+  {id:"crinetics", old:1, org:"Crinetics Pharmaceuticals", role:"Research assistant", dates:"Oct 2013 – Aug 2015",
+   pts:[P("Assisted with scientific research and business development.","",[])]}
+];
+const PROJ_TOP = {name:"Echo Journal", sub:"AI voice diary for iOS and Android", t:"Co-founded with Mightybyte. I designed and built the AI backend and helped shape the product.", l:"ai apps", s:["Python"], lk:[]};  // no store links (Gilad, 2026-12-17)
+const PROJ_RES = [
+  {code:"page_turn_animation", t:"Realistic page turn, curl and flip for Flutter, built on a mathematical model of 3D page deformation.", l:"apps math", s:["Flutter","Applied mathematics","Open source"], lk:[["GitHub","https://github.com/resengi/page_turn_animation"],["pub.dev","https://pub.dev/packages/page_turn_animation"]]},
+  {code:"analytics_toolkit", t:"A lightweight, renderer-independent analytical query engine in Dart, with hand_drawn_analytics to turn results into charts and tables.", l:"arch apps", s:["Dart","Software architecture","Open source"], lk:[["GitHub","https://github.com/resengi/analytics_toolkit"],["hand_drawn_analytics","https://github.com/resengi/hand_drawn_analytics"]]},
+  {code:"hand_drawn_toolkit", t:"Hand-drawn, sketchy Flutter widgets: containers, dividers, text fields, notebook pages, tables and charts.", l:"apps", s:["Flutter","Open source"], lk:[["GitHub","https://github.com/resengi/hand_drawn_toolkit"],["pub.dev","https://pub.dev/packages/hand_drawn_toolkit"]]},
+  {code:"recurrence_kit", t:"A standalone recurrence rule system with models, an engine and a picker, plus flip_calendar, a calendar with page-turn animations.", l:"apps arch", s:["Dart","Flutter","Open source"], lk:[["recurrence_kit","https://github.com/resengi/recurrence_kit"],["flip_calendar","https://github.com/resengi/flip_calendar"]]}
+];
+const PUBS = [
+  {y:"2025", t:"The structure theorem for sets of length for numerical semigroups", a:"with Christopher O'Neill", v:"Journal of Commutative Algebra 17(1), 31–43",
+   d:"Establishes a structure theorem for sets of factorization lengths in numerical semigroups, using Apéry sets and explicit bounds. Began as my master's thesis; I contributed the mathematical development, proofs and manuscript preparation.",
+   lk:[["DOI","https://doi.org/10.1216/jca.2025.17.31"],["arXiv","https://arxiv.org/abs/2311.05786"]]},
+  {y:"2025", t:"Construction of an endgame rulebook for Sylver Coinage using trees of numerical semigroups", a:"with Maria Bras-Amorós and Vadim Ponomarenko", v:"Communications in Algebra 53(10), 4053–4062",
+   d:"Applies numerical semigroup invariants and tree pruning to compute winning positions in the game of Sylver Coinage.", lk:[["DOI","https://doi.org/10.1080/00927872.2025.2456089"]]},
+  {y:"2022", t:"A heuristic approach to the game of Sylver Coinage", a:"with Vadim Ponomarenko", v:"Advances in Computer Games, LNCS 13262, 61–70",
+   d:"Investigates heuristic strategies and algorithms for game-playing bots in Sylver Coinage, a game invented by John Conway.", lk:[["DOI","https://doi.org/10.1007/978-3-031-11488-5_6"]]}
+];
+const EDU = [
+  {id:"sdsu", deg:"M.S. Applied Mathematics", org:"San Diego State University", d:"2019 – 2021", t:"Graduate research in numerical semigroups and factorization theory, which grew into three coauthored papers.", s:["Applied mathematics","SageMath"]},
+  {id:"ucla", deg:"B.S. Mathematics and B.S. Physical Chemistry", org:"University of California, Los Angeles", d:"2015 – 2017", t:"A double major that started my path from the lab to mathematics.", s:["Applied mathematics"]}
+];
+const SKILLS = [
+  ["AI and machine learning","--ai",["LLMs","RAG","Embeddings","Vector databases","Model evaluation","Prompt engineering","MLflow","Forecasting","Anomaly detection"]],
+  ["Backend and data","--arch",["Python","Go","gRPC","Microservices","REST","SQL","BigQuery"]],
+  ["Infrastructure","--arch",["Kubernetes","Docker","GCP","CI/CD","Backstage","Prometheus","OpenTelemetry"]],
+  ["Apps and open source","--apps",["Dart","Flutter","Open source","Test automation"]],
+  ["Leadership","--lead",["Software architecture","System design","Technical leadership","Mentoring","Technical hiring"]],
+  ["Mathematics","--math",["Applied mathematics","Statistical modeling","SageMath"]]
+];
 
-var menuCount = 0;
-function removeCheck() {
-	if(menuCount > 1){
-		document.getElementById("menu").checked = false;
-		menuCount = 0;
-	}
-	else
-		menuCount ++;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const USED = new Set();
+const li = p => { p.s.forEach(x => USED.add(x)); return `<li data-l="${p.l}" data-s="${esc(p.s.join("|"))}">${esc(p.t)}</li>`; };
+const skillRow = arr => { const u = [...new Set(arr)]; return u.length ? `<ul class="used">${u.map(x => `<li><button class="sk" data-sk="${esc(x)}" aria-pressed="false">${esc(x)}</button></li>`).join("")}</ul>` : ""; };
+
+const roles = j => {
+  const r = j.steps.map((s,i) => ({...s, i})).reverse();
+  return `<div class="roles">${r.map((s,k) => `${k ? `<p class="promo" data-d="${esc(r[k-1].d.split(" – ")[0])}" aria-hidden="true">↑ Promoted</p>` : ""}<div class="rb" id="qm-${s.i}"><div class="rh"><h4>${esc(s.title)}</h4><span class="dates sr">${esc(s.d)}</span></div><ul class="pts">${s.pts.map(li).join("")}</ul></div>`).join("")}</div>`;
+};
+// Links to other sites, and PDFs, open in a new tab; pages of this site open in place.
+const newTab = u => /^https?:|\.pdf$/i.test(u) ? ' target="_blank" rel="noopener"' : "";
+const job = j => {
+  const sks = (j.steps ? j.steps.flatMap(s => s.pts) : j.pts).flatMap(p => p.s);
+  return `<article class="job${j.old ? " old" : ""}" id="job-${j.id}">
+    <div class="jh"><h3>${j.url ? `<a href="${j.url}"${newTab(j.url)}>${esc(j.org)}</a>` : esc(j.org)}</h3><span class="dates sr">${esc(j.dates)}</span></div>
+    <p class="role">${esc(j.role)}${j.type ? `<span class="pill">${esc(j.type)}</span>` : ""}</p>
+    ${j.intro ? `<p class="intro">${esc(j.intro)}</p>` : ""}
+    ${j.steps ? roles(j) : `<ul class="pts">${j.pts.map(li).join("")}</ul>`}
+    ${skillRow(sks)}</article>`;
+};
+document.getElementById("exp").innerHTML = `<svg class="tl" aria-hidden="true"></svg><div class="now" aria-hidden="true"></div>` + JOBS.map(job).join("");
+
+const mark = o => { o.s.forEach(x => USED.add(x)); return `data-l="${o.l}" data-s="${esc(o.s.join("|"))}"`; };
+const links = lk => lk.length ? `<div class="lk">${lk.map(l => `<a href="${l[1]}"${newTab(l[1])}>${esc(l[0])}</a>`).join("")}</div>` : "";
+document.getElementById("proj").innerHTML =
+  `<div class="feat" ${mark(PROJ_TOP)}><h3>${esc(PROJ_TOP.name)}</h3><p><i>${esc(PROJ_TOP.sub)}.</i> ${esc(PROJ_TOP.t)}</p>${links(PROJ_TOP.lk)}</div>
+   <div class="subh"><h3>Resengi open source</h3><a target="_blank" rel="noopener" href="https://www.resengi.io/opensource.html">All six packages and live demos</a></div>
+   <div class="pkgs">${PROJ_RES.map(p => `<div class="pk" ${mark(p)}><h3><code>${esc(p.code)}</code></h3><p>${esc(p.t)}</p>${links(p.lk)}</div>`).join("")}</div>`;
+document.getElementById("pubs").innerHTML = PUBS.map((p,i) => { USED.add("Applied mathematics"); return `<li class="pub" id="pub-${i}" data-l="math" data-s="Applied mathematics"><div class="yrb">${p.y}</div><div><div class="t">${esc(p.t)}</div><div class="m">${esc(p.a)} · <i>${esc(p.v)}</i></div>${links(p.lk)}<details><summary>Summary</summary><p>${esc(p.d)}</p></details></div></li>`; }).join("");
+document.getElementById("edu").innerHTML = EDU.map(e => { e.s.forEach(x => USED.add(x)); return `<div class="ed" id="edu-${e.id}" data-l="math" data-s="${esc(e.s.join("|"))}"><div class="dates">${esc(e.d)}</div><div class="deg">${esc(e.deg)}</div><div>${esc(e.org)}</div><p>${esc(e.t)}</p></div>`; }).join("");
+document.getElementById("skl").innerHTML = SKILLS.filter(g => g[2].some(x => USED.has(x))).map(([h,c,arr]) => `<div><h3 style="--c:var(${c})"><i></i>${esc(h)}</h3><ul class="used">${arr.filter(x => USED.has(x)).map(x => `<li><button class="sk" data-sk="${esc(x)}" aria-pressed="false">${esc(x)}</button></li>`).join("")}</ul></div>`).join("");
+document.getElementById("lenses").innerHTML = LENSES.map(l => `<button class="chip" data-lens="${l.k}" aria-pressed="false" style="--c:var(${l.c})"><i></i>${esc(l.n)}</button>`).join("");
+
+/* ---------- the dated line ---------- */
+const root = document.documentElement, exp = document.getElementById("exp"), svg = exp.querySelector("svg.tl");
+const LANE = {resengi:3, genai:2, mightybyte:1};  /* everything else rides lane 0 */
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const draw = () => {
+  svg.textContent = "";
+  const G = parseFloat(getComputedStyle(exp).paddingLeft), wide = G >= 90;
+  const S = wide ? 18 : 13, X0 = wide ? G - 26 : G - 14, FS = wide ? 10.5 : 9.5, CAP = FS * .72;
+  const H = exp.offsetHeight;
+  Object.entries({width:G, height:H, viewBox:`0 0 ${G} ${H}`}).forEach(([k,v]) => svg.setAttribute(k, v));
+  svg.style.setProperty("--fs", FS + "px");
+  const base = exp.getBoundingClientRect().top, rel = e => e.getBoundingClientRect().top - base;
+  const x = l => X0 - (3 - l) * S, yTop = 18;
+  /* text runs up the line: start dates on the right of a line, end dates on its left */
+  const say = (g, lx, y, txt, side) => {
+    const t = mk("text", {"text-anchor": side === "right" ? "start" : "end",
+      transform: side === "right" ? `translate(${lx + 4 + CAP} ${y}) rotate(-90)` : `translate(${lx - 4} ${y}) rotate(-90)`}, g);
+    t.textContent = txt.toUpperCase(); return t;
+  };
+  const arts = [...exp.querySelectorAll(".job")], last = arts[arts.length - 1];
+  mk("line", {class:"gap", x1:x(0), y1:rel(last) + last.offsetHeight - 14, x2:x(0), y2:yTop}, svg);
+  mk("line", {class:"today", x1:x(0) - 9, y1:yTop, x2:x(3) + 6, y2:yTop}, svg);
+  mk("text", {class:"nowt", x:x(3) + 10, y:yTop + 4}, svg).textContent = "TODAY";
+  arts.forEach(a => {
+    const j = JOBS.find(z => "job-" + z.id === a.id), lx = x(LANE[j.id] ?? 0);
+    const g = mk("g", {"data-job": j.id}, svg);
+    const top = rel(a), y0 = top + a.offsetHeight - 14;
+    const [from, to] = j.dates.split(" – "), going = to === "present";
+    /* Quantum Metric ended in Nov 2026, just before today: it stops a little under the top */
+    const y1 = going ? yTop + 9 : j.steps ? yTop + 34 : top + 24;
+    mk("line", {class:"ln", x1:lx, y1:y0, x2:lx, y2:y1}, g);
+    mk("circle", {class:"st", cx:lx, cy:y0, r: wide ? 5.5 : 4.5}, g);
+    say(g, lx, y0 - 10, from, "right");
+    if (going) mk("path", {class:"ar", d:`M${lx - 5.5} ${y1 + 2} L${lx} ${y1 - 8} L${lx + 5.5} ${y1 + 2} Z`}, g);
+    else { mk("circle", {class:"en", cx:lx, cy:y1, r:3.5}, g); say(g, lx, y1 + 7, to, "left"); }
+    a.querySelectorAll(".promo").forEach(p => {
+      const y = rel(p) + p.offsetHeight / 2;
+      mk("circle", {class:"tk", cx:lx, cy:y, r:4}, g);
+      say(g, lx, y - 9, p.dataset.d, "right");
+    });
+  });
+  markLines(state);
+};
+let queued = false;
+const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+new ResizeObserver(redraw).observe(exp);
+exp.addEventListener("mouseover", e => { const a = e.target.closest(".job"); svg.querySelectorAll(".hov").forEach(g => g.classList.remove("hov")); if (a) svg.querySelector(`g[data-job="${a.id.slice(4)}"]`)?.classList.add("hov"); });
+exp.addEventListener("mouseleave", () => svg.querySelectorAll(".hov").forEach(g => g.classList.remove("hov")));
+
+/* ---------- themes ---------- */
+const lensBar = document.querySelector(".lens"), pitch = document.getElementById("pitch"), status = document.getElementById("status"), count = document.getElementById("count");
+const ITEMS = [...document.querySelectorAll(".body [data-l]")];
+let hits = [], idx = -1;
+const markLines = st => {
+  svg.querySelectorAll("g[data-job]").forEach(g => {
+    const a = document.getElementById("job-" + g.dataset.job), on = !!st && !!a.querySelector(".hit");
+    g.classList.toggle("hit", on); g.classList.toggle("miss", !!st && !on);
+  });
+};const apply = st => {
+  idx = -1; document.querySelectorAll(".cur").forEach(e => e.classList.remove("cur"));
+  const lens = st && st.lens ? LENSES.find(l => l.k === st.lens) : null;
+  const match = el => !st ? null : st.lens ? el.dataset.l.split(" ").includes(st.lens) : el.dataset.s.split("|").includes(st.skill);
+  hits = [];
+  ITEMS.forEach(el => { const m = match(el); el.classList.toggle("hit", m === true); el.classList.toggle("miss", m === false); if (m) hits.push(el); });
+  root.style.setProperty("--lc", lens ? `var(${lens.c})` : "var(--rust)");
+  root.style.setProperty("--lt", lens ? `var(${lens.c}-text, var(${lens.c}))` : "var(--rust-text)");
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(!!lens && c.dataset.lens === lens.k)));
+  document.querySelectorAll(".sk[data-sk]").forEach(c => c.setAttribute("aria-pressed", String(!!(st && st.skill) && c.dataset.sk === st.skill)));
+  markLines(st);
+  if (st) {
+    const where = [...new Set(hits.map(h => { const j = h.closest(".job"); return j ? j.querySelector("h3").textContent : h.closest("section").querySelector("h2").textContent; }))];
+    const n = `<small>${hits.length} highlight${hits.length === 1 ? "" : "s"} below</small>`;
+    pitch.innerHTML = lens ? `<b>${esc(lens.full || lens.n)}</b>${n}<p>${esc(lens.p)}</p>` : `<b>${esc(st.skill)}</b>${n}<p>Used at ${esc(where.join(", "))}.</p>`;
+    pitch.hidden = false; status.hidden = false; lensBar.classList.add("on");
+    count.textContent = hits.length;
+  } else { pitch.hidden = true; status.hidden = true; lensBar.classList.remove("on"); }
+  try { history.replaceState(null, "", lens ? "#" + (lens.h || lens.k) : location.pathname + location.search); } catch (e) {}
+};
+let state = null;
+const set = st => { state = st; apply(st); };
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { const k = c.dataset.lens; set(state && state.lens === k ? null : {lens:k}); }));
+document.addEventListener("click", e => { const b = e.target.closest(".sk[data-sk]"); if (!b) return; const k = b.dataset.sk; set(state && state.skill === k ? null : {skill:k}); });
+document.getElementById("clear").addEventListener("click", () => set(null));
+document.getElementById("next").addEventListener("click", () => {
+  if (!hits.length) return;
+  idx = (idx + 1) % hits.length; const el = hits[idx];
+  document.querySelectorAll(".cur").forEach(e => e.classList.remove("cur")); el.classList.add("cur");
+  el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"});
+  count.textContent = `${idx + 1}/${hits.length}`;
+});
+const burger = document.querySelector(".burger"), menu = document.getElementById("links");
+burger.addEventListener("click", () => { const o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o)); });
+
+const fromHash = () => { const h = location.hash.slice(1); const l = LENSES.find(x => (x.h || x.k) === h); if (l) set({lens:l.k}); };
+fromHash(); draw(); addEventListener("hashchange", fromHash);
+if (document.fonts) document.fonts.ready.then(redraw);
 }
-document.body.addEventListener("click", removeCheck);
 </script>
-
-
 </body>
-
-
 </html>

@@ -1,0 +1,78 @@
+/* Research page. The definition cards' styles are in shared/cards.css. */
+
+/* Page colours, links, maths */
+body { background: var(--paper); color: var(--ink); --rust-text: #a14d14; }   /* rust dark enough for text */
+#main:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+.research a { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--rust); }
+.research a:hover { color: var(--rust-text); }
+
+/* Maths: the browser's own MathML, in its own maths font. */
+math { font-size: 1.04em; }
+math[display="block"] { margin: .7em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+math .sf { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+math .bf { font-weight: 700; }
+
+/* A long formula comes in two forms: one line, or broken over lines on phones (and always in definition cards, in cards.css). CSS switches the
+   <span> around each form, never the <math> inside it (Safari can't show a hidden <math> again). */
+.f-wid { display: block; }
+.f-nar { display: none; }
+@media (max-width: 600px) { .f-wid { display: none; } .f-nar { display: block; } }
+
+/* The reading list: a quiet single column. The introduction, then everything in one dated list,
+   year in the margin, then the game. Text in the system sans-serif, headings in Literata. */
+.research { width: min(100% - 48px, 720px); margin: 0 auto; padding: 56px 0 84px; font: 1.05rem/1.72 var(--sans); }
+h1 { font: 600 2.7rem/1.1 var(--serif); color: var(--navy); margin: 0 0 24px; }
+.intro p { margin: 0 0 16px; }
+.def { margin: 0 0 18px; padding: 16px 20px; background: #f3ede2; border-radius: 10px; font: 1rem/1.65 Georgia, "Times New Roman", serif; }
+.def p { margin: 0 0 10px; }
+.def p:last-child { margin: 0; }
+
+h2 { font: 600 1.45rem/1.3 var(--serif); color: var(--navy); margin: 52px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.works { list-style: none; margin: 0; padding: 0; }
+.work { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.yr { font: 600 1.15rem/1.45 var(--serif); color: var(--rust-text); }
+.work h3 { font: 600 1.13rem/1.4 var(--serif); color: var(--ink); margin: 0; }
+.meta { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+.about { margin: 8px 0 0; }
+.lk { margin: 8px 0 0; font-size: .95rem; }
+
+.playline { margin: 16px 0 0; }
+.research a.go { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 9px 18px; border-radius: 8px;
+  background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
+.research a.go::after { content: "→"; }
+.research a.go:hover { background: #33456a; color: #fff; }
+
+
+@media (max-width: 760px) {
+  .research { width: calc(100% - 40px); padding: 34px 0 56px; }
+  h1 { font-size: 2.2rem; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+
+/* Figures for the reading list: Figure 1 of the JCA paper and the write-up's formula.
+   Site colours only; numbers in the system sans-serif. Nothing in them reacts to the mouse: they aren't clickable. */
+.fig { margin: 18px 0 2px; padding: 18px 20px 16px; background: #f3ede2; border-radius: 10px; }
+.fig figcaption { margin: 12px 0 0; font-size: .92rem; line-height: 1.6; color: var(--muted); }
+
+/* Figure 1: two five-by-five grids; filled boxes are the gaps (a) and the missing lengths (b) */
+.f1 .pair { display: flex; flex-wrap: wrap; gap: 18px 30px; }
+.f1 .pair > div { width: calc(5 * 34px + 4 * 3px); }
+.f1 .sub { margin: 10px 0 0; font-size: .84rem; line-height: 1.45; color: var(--muted); }
+.g5 { display: grid; grid-template-columns: repeat(5, 34px); gap: 3px; }
+.g5 .h { font: 600 .74rem/1.6 var(--sans); color: var(--muted); text-align: center; }
+.g5 .c { height: 34px; display: flex; align-items: center; justify-content: center; background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 4px; font: 600 .86rem var(--sans); color: var(--ink); }
+.g5 .c.x { background: var(--navy); border-color: var(--navy); }
+
+/* The write-up's formula */
+.fdyn math[display="block"] { margin: 2px 0 0; }
+
+@media (max-width: 760px) {
+  .fig { padding: 14px 14px 12px; }
+  .f1 .pair { gap: 16px 12px; }
+  .f1 .pair > div { width: calc(5 * 27px + 4 * 3px); }
+  .g5 { grid-template-columns: repeat(5, 27px); }
+  .g5 .c { height: 27px; font-size: .76rem; }
+  .g5 .h { font-size: .66rem; }
+}

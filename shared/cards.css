@@ -1,0 +1,36 @@
+/* Definition cards, shared by the research page and the Sylver Coinage page (script in reading.js). A card opens just
+   under the word and closes by itself (click or tap elsewhere, Esc, or move the mouse away). A card is never cut short
+   and never scrolls inside itself: it shows everything, and the page scrolls to it if it doesn't fit on screen. */
+
+/* A term that opens its card */
+button.term { font: inherit; color: var(--navy); background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  text-decoration: underline dotted var(--rust); text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
+button.term:hover, button.term.on { color: var(--rust-text); }
+button.term.on { text-decoration-style: solid; }
+
+.pop { position: absolute; inset: auto; margin: 0; width: min(460px, calc(100vw - 32px)); max-height: none; overflow: visible;
+  padding: 16px 20px 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(43, 38, 32, .2), 0 2px 6px rgba(43, 38, 32, .08); font: .98rem/1.62 Georgia, "Times New Roman", serif; }
+.pop:popover-open { animation: pop-in .14s ease-out; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(-4px); } }
+.pop .pt { margin: 0 36px 8px 0; font: 600 1.02rem/1.35 var(--serif); color: var(--navy); }
+.pop p { margin: 0 0 10px; }
+.pop p:last-child { margin-bottom: 0; }
+.pop .ex { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--rule); color: var(--muted); font-size: .93rem; }
+.pop .x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 6px; background: none;
+  color: var(--muted); font: 1.35rem/1 var(--sans); cursor: pointer; }
+.pop .x:hover { background: #f3ede2; color: var(--ink); }
+
+/* Maths in the cards: the browser's own MathML. A long formula comes in two forms; in a card it is the line-broken one.
+   Only the <span> around each form is shown or hidden, never the <math> itself (Safari can't show a hidden <math> again). */
+.pop math { font-size: 1.04em; }
+.pop math[display="block"] { margin: .7em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.pop .f-wid { display: none; }
+.pop .f-nar { display: block; }
+.f-nar mtd { text-align: left; padding: 1px 0; }
+.f-nar mtd:first-child { text-align: right; padding-right: .28em; }
+
+@media (max-width: 600px) {
+  .pop { width: calc(100vw - 24px); padding: 14px 16px 14px; font-size: .95rem; line-height: 1.55; }
+}
+@media (prefers-reduced-motion: reduce) { .pop:popover-open { animation: none; } }

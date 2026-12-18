@@ -1,189 +1,138 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title> Sylver Coinage </title>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel ="stylesheet" type="text/css" href="sylverCoinageStyle.css">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylver Coinage</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../shared/site.css">
+<link rel="stylesheet" href="sylverCoinageStyle.css">
+<link rel="stylesheet" href="../shared/cards.css">
+<script src="sylverCoinageRules.js" defer></script>
+<script src="sylverCoinageGameplay.js" defer></script>
+<script src="../shared/reading.js" defer></script>
 </head>
-<body class="light-theme || dark-theme" onload="setTheme(); settingTheGameUp(); checkIfBotAvailable(); showReferences();">
-<!-- NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
-<nav id="navBar">
-	<ul>
-		<li><a href="https://gilad-moskowitz.github.io/">Home</a></li><li>
-		<a class="active" href="https://gilad-moskowitz.github.io/project.html">Projects</a></li><li>
-		<a href="https://gilad-moskowitz.github.io/resume.html">Resume</a></li><li>
-		<a href="https://github.com/gilad-moskowitz">github</a></li><li>
-		<li><div id="revealOnHover">
-			<label class="switch" onchange = "toggleTheme()">
-			<input type="checkbox" id="darkModeSwitch" checked>
-			<span class="slider"></span>
-			</label>
-		<div></li>
-	</ul>
-</nav>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="../index.html">Gilad Moskowitz</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="links" id="links">
+    <li><a href="../index.html">Home</a></li><li><a href="../project.html">Projects</a></li><li><a href="../research.html" aria-current="page">Research</a></li><li><a href="../resume.html">Résumé</a></li>
+  </ul>
+</div></header>
 
-<div class="collapsible-menu">
-	<input type="checkbox" id="menu">
-	<label for="menu"><img src="menuicon.png" id="menuBarIcon">Menu</label>
-	<div class="menu-content">
-		<ul>
-			<li><a href="https://gilad-moskowitz.github.io/">Home</a></li><li>
-			<a class="active" href="https://gilad-moskowitz.github.io/project.html">Projects</a></li><li>
-			<a href="https://gilad-moskowitz.github.io/resume.html">Resume</a></li><li>
-			<a href="https://github.com/gilad-moskowitz">github</a></li>
-		</ul>
-	</div>
+<main id="main" tabindex="-1">
+<article class="sylver">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../research.html">Research</a></nav>
+  <h1>Sylver Coinage</h1>
+
+  <div id="rules">
+    <blockquote class="story">
+      <p>The emperor decides to establish a new system of currency with a new set of coin denominations.
+      Each coin denomination must have an integer value, otherwise it would be too difficult to use.
+      The emperor decides to give the project to his two greatest mathematicians, James and John.
+      They would take turns coming up with new coin denominations for the workers to mint.
+      If a mathematician comes up with a coin value that can be arrived at with already minted coins, they would be executed.
+      Eventually, James decides to create a coin of value one.
+      This made all the coins previously ordered to be minted obsolete, and all the workers commissioned with making those coins were fired.
+      Even though James decreed a legitimate new coin value, the workers were very angry about this and decided to execute him anyway.</p>
+    </blockquote>
+    <div class="about">
+      <p>The above introduction is written in reference to <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/John_Horton_Conway">John H. Conway’s</a> introduction of the game in <i><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays">Winning Ways for Your Mathematical Plays</a></i>.
+      The game was actually named after <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/James_Joseph_Sylvester">James Joseph Sylvester</a>, who came up with the equation of a <button type="button" class="term" popovertarget="pop-frob">Frobenius number</button> for a <button type="button" class="term" popovertarget="pop-ns">numerical semigroup</button> with <button type="button" class="term" popovertarget="pop-edim">embedding dimension</button> two.</p>
+<div class="pop" id="pop-frob" popover aria-labelledby="pop-frob-t">
+  <button type="button" class="x" popovertarget="pop-frob" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-frob-t">Frobenius number</p>
+  <p>When a numerical semigroup <math><mi>S</mi></math> is cofinite in <math><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub></math>, which happens exactly when <math><mrow><mrow><mi>gcd</mi><mo>(</mo><mi>S</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>, its <i>Frobenius number</i> <math><mrow><mi>Frob</mi><mo>(</mo><mi>S</mi><mo>)</mo></mrow></math> is the largest integer not in <math><mi>S</mi></math>.</p><p class="ex">The non-negative integers not in <math><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>⟩</mo></mrow></math> are 1, 2, 3, 5, 6, 9, 10, 13 and 17, so its Frobenius number is 17. Sylvester’s equation, <math><mrow><mrow><mi>Frob</mi><mo>(</mo><mrow><mo>⟨</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>⟩</mo></mrow><mo>)</mo></mrow><mo>=</mo><mi>a</mi><mi>b</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi></mrow></math> when <math><mrow><mrow><mi>gcd</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>, gives the same: <math><mrow><mn>4</mn><mo>·</mo><mn>7</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>7</mn><mo>=</mo><mn>17</mn></mrow></math>.</p>
 </div>
-<!-- END NAV BAR TO BE PUT ON ALL PARTS OF SITE -->
-
-<div id="wrapper">
-	<div id="header">
-		<h1><i>Sylver Coinage</i></h1>
-	</div id="header">
-	<div id="game">
-		<div id="rules">
-			<div id="emperorIntro">
-				The emperor decides to establish a new system of currency with a new set of coin denominations. 
-				Each coin denomination must have an integer value, otherwise it would be too difficult to use. 
-				The emperor decides to give the project to his two greatest mathematicians, James and John.
-				They would take turns coming up with new coin denominations for the workers to mint.
-				If a mathematician comes up with a coin value that can be arrived at with already minted coins, they would be executed.
-				Eventually, one of the James decide to create a coin of value one. 
-				This made all the previously ordered to be minted coins obsolete and all the workers commissioned with making those coins were fired.
-				Even though James decreed a legitimate new coin value, the workers were very angry about this and decided to execute him anyways.
-			</div>
-			<div id="actualRules">
-				<br>
-				<br>
-				The above introduction is written in reference to <a href="https://en.wikipedia.org/wiki/John_Horton_Conway">John H. Conway's</a> introduction of the game in <i><a href="https://en.wikipedia.org/wiki/Winning_Ways_for_Your_Mathematical_Plays">Winning Ways for Your Mathematical Plays</a></i>.
-				The game was actually named after <a href="https://en.wikipedia.org/wiki/James_Joseph_Sylvester">James Joseph Sylvester</a> who came up with the equation of a <span title="Largest element not in the semigroup">Frobenius number</span> for a <span title="Please reference definition on my home page">numerical semigroup</span> with <span title="number of minimal generators for cofinite numerical semigroup">embedding dimension</span> two.
-				<br>
-				The rules of the game are as follows:
-				<ul>
-					<li>Each player takes their turning naming an integer that cannot be made as a linear combination of previously named integers</li><li>
-					The first player to name the number 1 loses</li><li>
-					For the benefit of the players, this version of the game allows you to make an illegal move (i.e. name an integer that CAN be made as a linear combination of previously named integers) up to 2 times. On the third time making this mistake, you automatically choose 1 and lose.</li>
-				</ul>
-			</div>
-			<div class='wholePage' id="refs">
-				<div class="clickMeToShow" onclick="toggleReferences();"><h3 id="references">Additional Resources<div class="arrow" id="refArrow"></div></h3></div>
-				<div id="fullDescription">
-					<ul>
-						<li><a href='SylverCoinageTournamentHome.html'>Sylver Coinage Tournament Home Page</a>, location with tournament information and results</li>
-						<li><a href='https://userpages.monmouth.com/~colonel/sylver/' target="_blank">The Colonel's Website</a>, a hub for all things Sylver</li>
-						<li><a href='https://en.wikipedia.org/wiki/Sylver_coinage' target="_blank">Sylver Coinage Wiki</a>, the Wikipedia page for Sylver Coinage</li>
-						<li><i>Winning Ways for Your Mathematical Plays</i>, chapter 18 'The Emperor and His Money', by Berlekamp, Conway, and Guy</li>
-						<li><i>Numerical Semigroups and the Game of Sylver Coinage</i>, American Mathematical Monthly, by Eaton, Herzinger, Pierce, and Thompson</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-		<div class='wholePage'>
-			<button type="button" onclick="playVSHuman(); location.href = '#'" id="playHuman" class="gameStartButton">Play Human</button>
-			<button type="button" onclick="playVSBot(); location.href = '#'" id="playBot" class="gameStartButton">Play Bot</button>
-		</div>
-		<div class='wholePage'>
-			<button type="button" onclick="location.href='sylverCoinageUploadBot.html';" id="uploadBot" class="gameStartButton">Upload (local) Bot</button>
-			<button type="button" onclick="location.href='testBotArena.html'" id="testBot" class="gameStartButton">Test Uploaded Bot</button>
-		</div>
-		<div id="firstPart">
-			<button type="button" onclick="restartGame()">Restart</button>
-			<button type="button" onclick="resetGame(); location.href = ''">Reset (choose oponenent)</button>
-			<br>
-			<div id="selectBot">
-			<br>
-				<form>
-					Select the bot you want to play against (2 games):
-					<select id="botSelector">
-						<option value="0">Test Bot (hard)</option>
-						<option value="1">Test Bot 2 (medium)</option>
-						<option value="2">Test Bot 3 (easy)</option>
-						<option value="3">Test Bot 4 (unknowable)</option>
-						<option value="4" id="uploadedBot1">Uploaded Bot 1</option>
-					</select>
-				</form>
-			</div>
-			<br>
-			<input type="number" id="move">
-		</div>
-		<div id = "vsBotGame">
-			<button type="button" onclick="playMoveVSBot()" id="gameButton">Play Move</button>
-		</div>
-		<div id = "vsHumanGame">
-			<button type="button" onclick="playMoveVSHuman()" id="gameButton2">Play Move</button>
-		</div>
-		<div id="secondPart">
-			<p id="currentTurn">Current Turn: Player 1</p>
-			<p id="gameNumber">Game 1</p>
-			<p id="movesAlready">(Waiting for first move)</p>
-			<p id="remainingMoves"></p>
-			<p id="movesLeft" style="white-space:wrap">(Waiting for first move)</p>
-			<p id="penalties"></p>
-			<p id="GameOver"><p>
-			<div id="myDynamicTable"></div>
-		</div>
-	</div>
+<div class="pop" id="pop-ns" popover aria-labelledby="pop-ns-t">
+  <button type="button" class="x" popovertarget="pop-ns" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-ns-t">Numerical semigroups</p>
+  <p>A <i>semigroup</i> is a set, <math><mi>S</mi></math>, with an associative binary operator, <math><mo>+</mo></math>.</p><p>A <i>numerical semigroup</i> is an additively closed subset <math><mi>S</mi></math> of <math><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub></math>. If <math><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub></mrow></math> is a generating set of <math><mi>S</mi></math>, we write <span class="f-wid"><math display="block"><mrow><mi>S</mi><mo>=</mo><mrow><mo>⟨</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub><mo>⟩</mo></mrow><mo>=</mo><mo>{</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><msub><mi>q</mi><mn>2</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>|</mo><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>∈</mo><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>}</mo></mrow></math></span><span class="f-nar"><math display="block"><mtable columnalign="right left"><mtr><mtd><mi>S</mi></mtd><mtd><mrow><mo>=</mo><mrow><mo>⟨</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>n</mi><mi>k</mi></msub><mo>⟩</mo></mrow></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mo>=</mo><mo>{</mo><mrow><mrow><msub><mi>q</mi><mn>1</mn></msub><msub><mi>n</mi><mn>1</mn></msub></mrow><mo>+</mo><mrow><msub><mi>q</mi><mn>2</mn></msub><msub><mi>n</mi><mn>2</mn></msub></mrow><mo>+</mo><mo>⋯</mo><mo>+</mo><mrow><msub><mi>q</mi><mi>k</mi></msub><msub><mi>n</mi><mi>k</mi></msub></mrow></mrow><mo>|</mo></mrow></mtd></mtr><mtr><mtd></mtd><mtd><mrow><mspace width="1.1em"></mspace><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>q</mi><mi>k</mi></msub></mrow><mo>∈</mo><msub><mi mathvariant="normal">ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub><mo>}</mo></mrow></mtd></mtr></mtable></math></span></p><p class="ex">For example, <math><mrow><mo>⟨</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>12</mn><mo>⟩</mo></mrow></math> contains 0, 5, 9, 10, 12, 14, 15 and every integer from 17 on.</p>
 </div>
-<div id = "placeHolder"></div>
-<script src="sylverCoinageGameplay.js"></script> 
-<script>
-var menuCount = 0;
-function removeCheck() {
-	if(menuCount > 1){
-		document.getElementById("menu").checked = false;
-		menuCount = 0;
-	}
-	else
-		menuCount ++;
-}
-document.body.addEventListener("click", removeCheck);
-</script>
+<div class="pop" id="pop-edim" popover aria-labelledby="pop-edim-t">
+  <button type="button" class="x" popovertarget="pop-edim" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="pt" id="pop-edim-t">Embedding dimension</p>
+  <p>The <i>embedding dimension</i> of a cofinite numerical semigroup <math><mi>S</mi></math> is the number of generators in its unique minimal generating set.</p><p class="ex">For example, <math><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>⟩</mo></mrow></math> has embedding dimension 2. Adding 8 as a generator changes nothing: <math><mrow><mn>8</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>4</mn></mrow></math> is already in <math><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>⟩</mo></mrow></math>, so <math><mrow><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>⟩</mo></mrow><mo>=</mo><mrow><mo>⟨</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>⟩</mo></mrow></mrow></math>, and its minimal generating set is still <math><mrow><mo>{</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>}</mo></mrow></math>.</p>
+</div>
+      <h2>The rules</h2>
+      <ul class="rulesList">
+        <li>Each player takes their turn naming an integer that cannot be made as a linear combination of previously named integers.</li>
+        <li>The first player to name the number 1 loses.</li>
+        <li>For the benefit of the players, this version of the game allows you to make an illegal move (i.e. name an integer that CAN be made as a linear combination of previously named integers) up to 2 times. On the third time making this mistake, you automatically choose 1 and lose.</li>
+      </ul>
+    </div>
+    <details id="refs">
+      <summary><h2>Additional Resources</h2></summary>
+      <ul>
+        <li><a target="_blank" rel="noopener" href="https://userpages.monmouth.com/~colonel/sylver/">The Colonel’s Website</a>, a hub for all things Sylver</li>
+        <li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Sylver_coinage">Sylver Coinage Wiki</a>, the Wikipedia page for Sylver Coinage</li>
+        <li><i>Winning Ways for Your Mathematical Plays</i>, chapter 18 ‘The Emperor and His Money’, by Berlekamp, Conway, and Guy</li>
+        <li><i>Numerical Semigroups and the Game of Sylver Coinage</i>, American Mathematical Monthly, by Eaton, Herzinger, Pierce, and Thompson</li>
+        <li><i><a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-3-031-11488-5_6">A heuristic approach to the game of Sylver Coinage</a></i>, Advances in Computer Games (2022), by Moskowitz and Ponomarenko</li>
+        <li><i><a target="_blank" rel="noopener" href="https://doi.org/10.1080/00927872.2025.2456089">Construction of an endgame rulebook for Sylver Coinage using trees of numerical semigroups</a></i>, Communications in Algebra (2025), by Bras-Amorós, Moskowitz, and Ponomarenko</li>
+      </ul>
+    </details>
+  </div>
 
+  <div id="start">
+    <button type="button" class="startButton" id="playHuman"><span class="t">Play Human</span><span class="d">Two players take turns on this device</span></button>
+    <button type="button" class="startButton" id="playBot"><span class="t">Play Bot</span><span class="d">Play against one of four bots</span></button>
+  </div>
 
-<script>
-function unavailable() {
-	document.getElementById("testBot").style.cursor = "not-allowed";
-}
-</script>
+  <section id="game" aria-label="Game" hidden>
+    <div class="gameBar">
+      <fieldset id="selectBot">
+        <legend>Bot</legend>
+        <label><input type="radio" name="bot" value="hard" checked><span>Hard</span></label>
+        <label><input type="radio" name="bot" value="medium"><span>Medium</span></label>
+        <label><input type="radio" name="bot" value="easy"><span>Easy</span></label>
+        <label><input type="radio" name="bot" value="unknowable"><span>Unknowable</span></label>
+      </fieldset>
+      <div class="controls">
+        <button type="button" id="restart">New game</button>
+        <button type="button" id="reset">Sylver Coinage Home</button>
+      </div>
+    </div>
+    <p class="reminder">Name a number that can’t be made from the numbers already named. Whoever names 1 loses.<span id="switchNote"> Each bot keeps its own game, so you can switch at any time.</span></p>
 
-<script>
-var clickedRefs = false;
-/** Displaying on Click **/
-function showReferences() {
-	if(!clickedRefs){
-		document.getElementById("fullDescription").style.opacity = '0';
-		document.getElementById("fullDescription").style.height = '0';
-		document.getElementById("fullDescription").style.paddingBottom = '0';
-		document.getElementById("fullDescription").style.overflow = 'hidden';
-		document.getElementById("refArrow").style.transform = "rotate(0deg)";
-	}
-	else{
-		document.getElementById("fullDescription").style.opacity = '1';
-		document.getElementById("fullDescription").style.height = 'auto';
-		document.getElementById("fullDescription").style.paddingBottom = '35px';
-		document.getElementById("fullDescription").style.overflow = 'initial';
-		document.getElementById("refArrow").style.transform = "rotate(-90deg)";
-	}
-}
+    <div class="board">
+      <div class="panel play">
+        <div class="scoreHead"><span id="gameNumber"></span><div class="players" id="score" aria-label="Games won"></div></div>
+        <p id="currentTurn" class="turn"></p>
+        <form id="moveForm" autocomplete="off">
+          <label for="move">Name a number</label>
+          <div class="entry">
+            <input type="number" id="move" min="1" step="1" inputmode="numeric">
+            <button type="submit" id="playMove">Play move</button>
+          </div>
+        </form>
+        <p id="note" role="status"></p>
+        <p id="lastMove" role="status"></p>
+        <p id="penalties" role="status"></p>
+        <p id="gameOver" role="status"></p>
+      </div>
+      <div class="panel moves">
+        <h2 class="label">Named so far</h2>
+        <ol id="named" class="named"></ol>
+        <p id="namedEmpty" class="quiet">Nothing yet.</p>
+        <h2 class="label" id="leftLabel">Moves left <span id="leftCount" class="count"></span></h2>
+        <p id="remainingMoves" class="quiet"></p>
+        <div id="moveGrid" role="group" aria-labelledby="leftLabel"></div>
+        <p class="hintToggle"><label><input type="checkbox" id="hintToggle"> Show recommended move</label></p>
+        <p id="hint" role="status" hidden></p>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
 
-function toggleReferences(){
-	if(!clickedRefs){
-		clickedRefs = true;
-		showReferences();
-	}
-	else{
-		clickedRefs = false;
-		showReferences();
-	}
-}
-</script>
-
+<footer><div class="wrap">
+  <nav aria-label="Elsewhere"><a target="_blank" rel="noopener" href="mailto:gilad.moskowitz@gmail.com">Email</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/gilad-moskowitz/">LinkedIn</a><a target="_blank" rel="noopener" href="https://github.com/gilad-moskowitz">GitHub</a></nav>
+  <div>© 2026 Gilad Moskowitz</div>
+</div></footer>
 </body>
-
-
-
 </html>
